@@ -1,0 +1,58 @@
+# CI — gates the main branch. Adapt the toolchain; keep the FIVE STEPS.
+#
+#   1. install (from a lockfile, clean)
+#   2. typecheck / static analysis
+#   3. test  ← the FULL repo command, every package. Not a per-package run.
+#   4. lint
+#   5. BUILD THE REAL DEPLOYABLE ARTIFACT
+#
+# Step 5 is the one teams skip. A codebase that typechecks and passes tests but can't produce a
+# shippable build is red, and you want to learn that here — not at release.
+#
+# Every gate you add must be PROVEN to fail once (break it deliberately, watch CI go red, restore).
+# A gate defined in a config but absent from the command CI actually runs enforces nothing.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: typecheck + test + lint + build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- 1. install (clean, from the lockfile) -------------------------------
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+
+      # --- 2. typecheck -------------------------------------------------------
+      - name: Typecheck
+        run: npm run typecheck
+
+      # --- 3. test (FULL repo — every workspace) ------------------------------
+      - name: Test
+        run: npm test
+
+      # --- 4. lint ------------------------------------------------------------
+      - name: Lint
+        run: npm run lint
+
+      # --- 5. build the real artifact ----------------------------------------
+      # Output to a temp dir that is cleaned up so it never clutters the tree.
+      - name: Build deployable artifact
+        run: |
+          npm run build -- --output-dir "$RUNNER_TEMP/build"
+          rm -rf "$RUNNER_TEMP/build"

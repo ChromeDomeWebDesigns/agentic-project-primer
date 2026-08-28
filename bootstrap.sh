@@ -33,12 +33,12 @@ echo "Bootstrapping $TARGET"
 echo "  from       $PRIMER"
 echo
 
-echo "project/ — the durable memory"
+echo "project/ — the durable memory (blank templates nest under */templates/)"
 for f in MANDATE.md STATE.md ROADMAP.md DECISIONS.md TEAM.md DESIGN_NOTES.md; do
   copy "templates/project/$f" "project/$f"
 done
 for f in iteration-N-prd.md iteration-N-design.md iteration-N-contract.md; do
-  copy "templates/project/specs/$f" "project/specs/$f"
+  copy "templates/project/specs/$f" "project/specs/templates/$f"
 done
 
 echo
@@ -53,7 +53,7 @@ done
 echo
 echo "human-followups/ — the owner's change-lists"
 copy "templates/human-followups/README.md" "human-followups/README.md"
-copy "templates/human-followups/iteration-N-followups.md" "human-followups/iteration-N-followups.md"
+copy "templates/human-followups/iteration-N-followups.md" "human-followups/templates/iteration-N-followups.md"
 
 echo
 echo "root scaffolding"

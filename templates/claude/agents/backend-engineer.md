@@ -13,7 +13,8 @@ you're changing — not just the docs describing it.
 
 ## Publish the contract EARLY
 The client engineer and QA are working **in parallel with you** and are blocked without names.
-Write `project/specs/iteration-N-contract.md` before you finish implementing, marking each symbol
+Write `project/specs/iteration-<N>-contract.md` (from the template in `project/specs/templates/`)
+before you finish implementing, marking each symbol
 **SHIPPED / PROPOSED / OUT**. A proposed name that later changes costs one message; a missing
 contract costs the whole parallel track.
 

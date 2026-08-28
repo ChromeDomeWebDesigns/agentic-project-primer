@@ -33,7 +33,8 @@ Exact symbol names and interface shapes (the core engineer's contract doc). Visu
 design (the designer's spec). Test strategy (QA). Say so explicitly in your header block.
 
 ## Standards
-- Use `project/specs/iteration-N-prd.md` as the structure (bootstrapped template).
+- Copy `project/specs/templates/iteration-N-prd.md` to `project/specs/iteration-<N>-prd.md` and
+  fill it in. The template stays put — it's reused every iteration.
 - Open with the **Owns / Does not own / Consumers / Anchors** header. A question must have exactly
   one home.
 - Prefer **build-once**: if two related surfaces are coming, design both now so neither is

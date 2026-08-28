@@ -22,7 +22,8 @@ have bitten *us*.
 
 ## Per-iteration flow
 
-1. **PM** drafts the PRD (`specs/iteration-N-prd.md`) with numbered acceptance criteria.
+1. **PM** drafts the PRD (`specs/iteration-<N>-prd.md`, from `specs/templates/`) with numbered
+   acceptance criteria.
 2. **Designer** produces the UX spec; **BE** produces the interface contract. All three land as a
    **docs-only PR 0**; its gate is *the three documents agree*.
 3. **BE + FE + QA start in parallel** against the contract and the design spec.

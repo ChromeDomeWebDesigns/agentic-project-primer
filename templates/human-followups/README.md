@@ -11,6 +11,14 @@ human-followups/iteration-<N>/<topic>.md
 
 One file per topic or surface when there are several; one file per iteration when there aren't.
 
+```
+human-followups/
+  README.md                              this file
+  templates/iteration-N-followups.md     the blank — stays put, reused each time
+  iteration-3/ui-gripes.md               your actual change-lists
+  iteration-4/followups.md
+```
+
 ## Why this is a file and not a chat message
 
 1. **It survives.** A change-list given in conversation is gone the next session. A committed file

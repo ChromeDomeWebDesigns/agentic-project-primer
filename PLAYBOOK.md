@@ -270,6 +270,9 @@ classification — and their reclassification wins.
 Every iteration produces three documents in `project/specs/`. They exist because **one document
 with three owners becomes a document with no owner.**
 
+Blank templates live in `project/specs/templates/` and stay there; each iteration copies them to
+numbered siblings (`iteration-7-prd.md`) so the specs directory holds real specs, not scaffolding.
+
 | Doc | Owner | Answers | Template |
 |---|---|---|---|
 | `iteration-N-prd.md` | PM | *What are we building and how do we know it's done?* | `templates/project/specs/iteration-N-prd.md` |

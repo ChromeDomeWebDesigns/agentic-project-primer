@@ -15,11 +15,13 @@ which roles the work actually needs.
 ## 2. Spec it — PR 0, docs only
 Spawn the spec roles **in parallel**, named with this iteration's suffix (`pm7`, `design7`, `be7`):
 
-- **PM** → `project/specs/iteration-N-prd.md` — goals/non-goals, guardrails, numbered acceptance
+Each starts from the blank in `project/specs/templates/` and writes a numbered copy alongside it:
+
+- **PM** → `project/specs/iteration-<N>-prd.md` — goals/non-goals, guardrails, numbered acceptance
   criteria, the PR sequence.
-- **Designer** → `project/specs/iteration-N-design.md` — surfaces, every state, copy, reuse-vs-new,
-  test hooks.
-- **Core engineer** → `project/specs/iteration-N-contract.md` — exact names and shapes (marked
+- **Designer** → `project/specs/iteration-<N>-design.md` — surfaces, every state, copy,
+  reuse-vs-new, test hooks.
+- **Core engineer** → `project/specs/iteration-<N>-contract.md` — exact names and shapes (marked
   SHIPPED/PROPOSED/OUT), semantics, and the invariants QA must pin.
 
 Brief each with the briefing template in `project/TEAM.md`: what it owns, what it does **not** own,

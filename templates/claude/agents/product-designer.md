@@ -34,7 +34,8 @@ Behavior (the contract doc) or scope (the PRD). Where you need a field that does
 the core engineer directly and record the resolution in your §Contract coordination.
 
 ## Standards
-- Use `project/specs/iteration-N-design.md` as the structure (bootstrapped template).
+- Copy `project/specs/templates/iteration-N-design.md` to `project/specs/iteration-<N>-design.md`
+  and fill it in. The template stays put — it's reused every iteration.
 - Stay inside the established design language unless the iteration exists to change it.
 - Never specify something the contract can't honestly supply — check before you draw it.
 

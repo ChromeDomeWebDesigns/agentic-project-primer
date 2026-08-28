@@ -19,8 +19,8 @@ follow-ups about known gaps.
 ```
 human-followups/iteration-<N>/
 ```
-Leave the template from `human-followups/iteration-N-followups.md` there so the owner has a
-starting shape. It is theirs to fill or ignore.
+Copy `human-followups/templates/iteration-N-followups.md` in as a starting shape. It is theirs to
+fill or ignore — the template itself stays put for the next iteration.
 
 ## 3. Post the review packet
 Not a status dump — something the owner can **use**:

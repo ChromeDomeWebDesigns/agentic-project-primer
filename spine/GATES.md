@@ -1,7 +1,7 @@
 # Gates
 
 **A gate is the only thing standing between an agent team and a confident wrong answer.** This file
-is what a gate is, how to report one, and every way one has been seen to lie.
+is what a gate is, how to report one, and every way one lies.
 
 Each profile in `profiles/` states the actual commands for its stack. This file is the discipline
 that applies to all of them.
@@ -23,8 +23,7 @@ other:
 - A SHA with no command does not say *what was checked*.
 
 So: **assert `git status --porcelain` is empty before and after, and that HEAD did not move.** Then
-report both halves. One project ran this way for nineteen iterations because its CI was
-billing-blocked; it works, and it only works written down.
+report both halves. This works — and it only works written down.
 
 ## The shape of the chain
 
@@ -52,8 +51,7 @@ produce the thing you ship.
 
 ## The four ways a gate fails silently
 
-**Assert on a gate's configuration, not on its output.** All four of these were confirmed on one
-project:
+**Assert on a gate's configuration, not on its output.**
 
 | Shape | What it looks like | The tell |
 |---|---|---|
@@ -86,18 +84,18 @@ clothes.*
 ## Running the chain
 
 - **Run the full-repo command, never the per-workspace one.** A repo-wide check often lives in one
-  package and scans another. Twice on one project, an agent ran the tests in the package it was
-  editing, saw green, pushed, and the full command was red.
+  package and scans another, so an agent that runs the suite in the package it is editing sees green
+  and pushes a tree the full command reds.
 - **Lint from the repo root only.** A linter invoked inside a workspace can resolve a different
   config and false-positive a cross-package rule.
 - **Derive the workspace set from the script that checks it**, not from the architecture section of a
-  guide. One project's guide named five test-bearing workspaces; the integrity script found six.
+  guide. The guide and the script drift, and the script is the one that runs.
 - **A test count that goes UP without new tests is a symptom** — usually compiled copies of a suite
   emitted into a build directory, which then go green against source that no longer exists.
-- **Every layer that exists gets a real test command at It.0.** A script that echoes and exits 0 is
-  worse than nothing: it manufactures a false green. One project had 762 tests in its core and a
-  client whose test script was `echo "no tests yet" && exit 0` — all three bugs in the next iteration
-  lived in the untested layer. If you must stub it, make it **fail loudly** until it is real.
+- **Every layer that exists gets a real test command on the foundation iteration.** A script that
+  echoes and exits 0 is worse than nothing: it manufactures a false green, the aggregate runner
+  reports success having tested nothing, and the bugs collect in the untested layer. If you must stub
+  it, make it **fail loudly** until it is real.
 
 ## Contention
 

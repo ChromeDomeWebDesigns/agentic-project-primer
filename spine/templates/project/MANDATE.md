@@ -17,10 +17,9 @@ The 5–8 statements that must stay true. Every PR is checked against these. Mak
 "the core module performs no I/O" is a pillar; "high quality" is not. Write the falsifier under each
 one, as the test or the observation that would disprove it.
 
-**Do not name a mechanism in a pillar.** A pillar that names one outlives it: three separate pillars
-on one project had to be amended because they promised a scanner, a seeded catalog and an encryption
-layer that the product later did not have. Say what the user gets and how fast; leave *how* to the
-product.
+**Do not name a mechanism in a pillar.** A pillar that names one outlives it — the mechanism gets cut
+or replaced and the north star goes on promising it. Say what the user gets and how fast; leave *how*
+to the product.
 
 **And a pillar is written in the present tense about what is true now.** A forward-looking promise
 belongs in `ROADMAP.md` — a pillar asserting something untrue is the one thing in this file that

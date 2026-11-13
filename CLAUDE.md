@@ -15,7 +15,7 @@ spine/                 The method. Stack-agnostic and complete on its own.
   PLAYBOOK.md            kickoff → iteration loop → close-out. The main read.
   ROLES.md               lead / builder / reviewer; briefing, parallelism, lifecycle, worktrees.
   GATES.md               what a gate is, how to report one, every way one has lied.
-  RULES.md               the load-bearing rules, each with the incident that bought it.
+  RULES.md               the load-bearing rules, each with the mechanism that makes it bite.
   templates/             everything bootstrap.sh installs:
     project/               MANDATE, STATE, ROADMAP, TEAM + the one spec template
     claude/agents/         builder, code-reviewer, integration-engineer → .claude/agents/
@@ -37,12 +37,12 @@ START_HERE.md          Copy-paste prompts for every phase.
   mobile, data, library. If a statement needs a toolchain to be true, it belongs in a profile.
 - **A profile adds; it never contradicts.** If a profile needs to overrule a spine rule, the spine
   rule is wrong — fix it there.
-- **Every rule in `spine/RULES.md` carries its incident.** A rule without the story gets ignored the
-  first time it is inconvenient. If a new rule has no incident, it is an opinion — put it in
-  `PLAYBOOK.md` instead.
-  - **And the incident stays here.** The project's own `TEAM.md` gets the rule only; that file is
-    loaded into every session forever, where the story is a tax. *Keep the rule, cut the story* is
-    the pruning rule for a project, not for this repo.
+- **Every rule in `spine/RULES.md` names the mechanism that makes it bite**, in the present tense:
+  what goes wrong, and why nothing goes red when it does. **No chronology, no dates, no iteration
+  numbers, no project references, no counts of what a past round cost.** A rule stating what is true
+  of the failure is portable; a rule recounting where it was met is a story, and it ages.
+  - If a proposed rule has no mechanism — only an outcome somebody observed once — it is an opinion.
+    Put it in `PLAYBOOK.md` or leave it out.
 - **The bar for a profile trap is that it cost an hour and will cost it again.** Not a general
   caution, and not something the stack's own documentation already says clearly. If you cannot name
   the hour it cost, leave it out.
@@ -52,8 +52,9 @@ START_HERE.md          Copy-paste prompts for every phase.
   questions, and inline notes on *why* a section exists.
 - **Keep `bootstrap.sh` non-destructive and drive it after changing it.** Run it into a throwaway
   directory, twice, and check the second run creates nothing.
-- **Changes to the method come from real projects.** When an iteration teaches a transferable lesson,
-  it graduates into `spine/RULES.md` or a profile — with its incident.
+- **Changes to the method come from real projects**, but arrive stripped. A lesson graduates into
+  `spine/RULES.md` or a profile as **the rule plus its mechanism** — never as the account of the
+  iteration that found it.
 
 ## Remote
 

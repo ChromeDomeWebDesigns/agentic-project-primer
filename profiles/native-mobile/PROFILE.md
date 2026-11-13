@@ -3,8 +3,7 @@
 **For:** one source tree shipping to iOS, Android and web. Expo Router, Continuous Native
 Generation, a local database, a browser end-to-end suite and a native driver.
 
-This profile is thick because it was extracted from a project that shipped this exact stack to a real
-device over nineteen iterations. Read `RULES.md` beside it for the traps.
+Read `RULES.md` beside it for the traps.
 
 ---
 
@@ -70,9 +69,8 @@ and a read-only screencap is still exposed.
 | "It is on a device" | All of the above, plus the device |
 
 A simulator or emulator release build needs **no certificate, no provisioning profile and no team**.
-One project carried "the release path needs signing we do not have" as a blocker for weeks; it was
-false for those destinations, and the *reason* had to be corrected as well as the status, or the next
-reader re-derives the same wrong conclusion.
+So "the release path needs signing we do not have" is false for those destinations, and a blocker
+recorded that way outlives its own correction unless the **reason** is corrected with the status.
 
 **No device for one platform is not the same decision as not building for it.** Build against the
 emulator; release when a device exists. Say which.

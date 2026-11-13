@@ -25,10 +25,10 @@ schema version, coverage. What a user can actually reach right now.>
 <If there's a recent iteration whose findings change how the next work should be done, say which
 and why.>
 
-### The process rules we paid for
-<The load-bearing lessons. Graduate the general ones to the primer's `spine/RULES.md` with their
-incidents, and the stack-specific ones to that profile's `RULES.md`. What stays in this project is
-the rule alone.>
+### The process rules that are live here
+<The load-bearing lessons, each stated as the rule plus the mechanism that makes it bite. Graduate the
+general ones to the primer's `spine/RULES.md` and the stack-specific ones to that profile's
+`RULES.md`. Neither carries the account of the round that found it.>
 
 ## 3. Tracked follow-ups carried into the next iteration
 

@@ -15,10 +15,11 @@ stated by the profile in `profiles/<name>/PROFILE.md`.
 The **owner** gives direction, rules on their own decisions, and reads evidence. They are the product
 manager and the designer. They do not review code.
 
-> **Why not more roles.** A seven-role roster produced an iteration with 99 commits and zero lines of
-> application code. See `RULES.md`, *three roles, and no role the work does not need* — the roles that went were the ones whose output was a
-> document rather than a change. **Add a role when a specific check is owed to somebody and nobody
-> holds it**, never to fill a column.
+> **Why not more roles.** A role whose output is a **document** rather than a change does not pay for
+> itself — it produces a parallel artifact that needs its own consistency check, which looks like
+> progress and is not product work. See `RULES.md`, *three roles, and no role the work does not need*.
+> **Add a role when a specific check is owed to somebody and nobody holds it**, never to fill a
+> column.
 
 ---
 
@@ -48,7 +49,7 @@ and deadlocks go to the lead, who **rules** rather than forwards.
   something the owner declined, the answer is still no, and routing a denied action through another
   agent is not a workaround.
 
-Both extremes have been run and both failed: see `RULES.md`, *builder and reviewer talk directly*.
+Both extremes fail in opposite directions: see `RULES.md`, *builder and reviewer talk directly*.
 
 ## Parallelism and lifecycle
 

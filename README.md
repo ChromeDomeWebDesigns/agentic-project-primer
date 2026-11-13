@@ -1,8 +1,7 @@
 # Agentic Project Primer
 
 **This is how we build software.** Not a framework and not a library — a *method*, extracted from
-real projects that shipped: nineteen iterations and a signed app on a physical device from one, a
-standalone web viewer from another.
+projects that shipped.
 
 Point Claude at this directory, hand it an idea, and it should know how to run the whole thing
 without you re-explaining the process every session.
@@ -18,7 +17,7 @@ spine/            The method. Stack-agnostic, and complete on its own.
   PLAYBOOK.md       kickoff → iteration loop → close-out
   ROLES.md          lead / builder / reviewer, briefing, lifecycle, worktrees
   GATES.md          what a gate is, how to report one, every way one has lied
-  RULES.md          the load-bearing rules, each with the incident that bought it
+  RULES.md          the load-bearing rules, each with the mechanism that makes it bite
   templates/        everything bootstrap.sh installs
 profiles/         What the spine cannot know: the commands, the driver, the lanes, the traps.
   native-mobile/    React Native / Expo to iOS, Android and web from one source
@@ -66,21 +65,8 @@ open Claude Code in the new directory, and run `/kickoff` — or paste the kicko
 8. **Every iteration ends by being handed back to the owner**, whose change-list outranks the specs.
    The loop does not advance until that happens.
 
-## What changed, and why it is worth reading the rules
+## Read the rules before the first iteration, not after
 
-The first version of this primer had seven roles, three spec documents per iteration, a decision
-log, and CI assumed. Every one of those was removed by evidence:
-
-- **Seven roles produced an iteration with 99 commits and zero lines of application code.** Now
-  three.
-- **Three spec documents produced 5,216 lines for four screens** a working prototype already showed.
-  Now one, capped, with the cap expressed as a command.
-- **The decision log had to be deleted three times.** Now there is none: rules live in `TEAM.md`,
-  state in `STATE.md`, history in `git log`.
-- **CI was assumed; one project's was billing-blocked for its entire life.** Now a gate is defined
-  so that it works either way, and whether you have a runner is a kickoff decision you write down.
-- **A rule repeated in three documents was still violated in nearly every PR.** The same rule behind
-  a hook was violated zero times.
-
-`spine/RULES.md` carries each of these with the incident attached, because a rule without its story
-gets ignored the first time it is inconvenient.
+Every rule in `spine/RULES.md` describes a **silent** failure — no error, no red test, no warning. That is the whole reason the file is worth the half hour: nothing in it is
+something you would catch by being careful, and each one is cheap to adopt on day one and expensive
+to retrofit.

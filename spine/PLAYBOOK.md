@@ -85,8 +85,8 @@ No features.
 REQUEST-CHANGES.
 
 - **Cap it, and make the cap a command** rather than a sentence. A rule nobody can run is a rule
-  everybody re-derives: one project's cap drew four different numbers from four agents until it
-  shipped the measuring command in the template.
+  everybody re-derives, and a cap stated in prose draws a different number from every agent that
+  measures it.
 - It says only what the code and the artifact cannot: what the owner decided, how we build, what
   *done* means, and what will bite.
 - **Numbered acceptance criteria**, independently checkable, each assigned to a role that is actually
@@ -178,9 +178,9 @@ re-explaining. Do it while the context is still in your head.
 
 An iteration's guardrail is the scope boundary, and the answer to "this is bigger than we thought" is
 **carve it out**, never cram it in. A phase boundary is worth stating as a question the work can be
-asked: one project used *does it enter, edit or read back one record?* versus *does it encrypt data,
-move data, or act on the collection wholesale?* — and that one question settled every scope dispute
-for two phases.
+asked — *does it enter, edit or read back one record?* versus *does it move data or act on the
+collection wholesale?* is one shape that works. A boundary stated as a question settles disputes the
+list of features will not anticipate.
 
 **Tombstone a dropped or renumbered item in place.** A numbered row deleted with the rest renumbered
 repoints every later citation while each still resolves to a real row — the only failure of its kind

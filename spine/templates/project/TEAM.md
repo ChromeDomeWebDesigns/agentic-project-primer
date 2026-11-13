@@ -4,8 +4,7 @@
 > where we are; `PROFILE.md` is the stack. When this file and `MANDATE.md` disagree, the mandate wins.
 >
 > **This file holds rules, not history.** A lesson becomes its statement plus the minimum that makes
-> it checkable. The incidents behind the inherited rules are in the primer; the story behind ours is
-> in `git log`.
+> it checkable. The story is in `git log`.
 
 ## Roster
 

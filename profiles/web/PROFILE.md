@@ -41,8 +41,8 @@ Integration is the sole owner of the browser session.
   make those variables exist from the first iteration rather than when you first need them.
 - **The lane is still CPU.** A unit suite binds no port and is invisible to a port check.
 - **Wrap a long headless run against machine sleep.** On macOS an idle machine suspends the browser
-  and the run reports a multi-minute hang that looks exactly like a product defect — one project lost
-  an afternoon to this before wrapping its runs in `caffeinate -s -i`.
+  and the run reports a multi-minute hang that looks exactly like a product defect. Wrap long runs in
+  `caffeinate -s -i`.
 
 ## Deployment shape — decide at kickoff
 

@@ -40,7 +40,7 @@ Copy the shape of `native-mobile/`:
 ```
 profiles/<name>/
   PROFILE.md    the four answers above
-  RULES.md      the traps, each with its incident and how to apply it
+  RULES.md      the traps, each with the mechanism that makes it bite and how to apply it
   templates/    files that only make sense for this stack (optional)
 ```
 

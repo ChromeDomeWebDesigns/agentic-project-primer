@@ -1,41 +1,61 @@
-# Agentic Team Primer — repo guide
+# Agentic Project Primer — repo guide
 
 **This repo is a method, not a product.** It holds the process we use to build software, plus the
 templates and agent definitions that install it into a new project.
 
 ## Don't build product code here
 
-Work in this repo is edits to the method itself: the playbook, the rules, the roles, the templates.
-If you're here to build something, run `./bootstrap.sh <target-dir>` and work there.
+Work in this repo is edits to the method itself. If you are here to build something, run
+`./bootstrap.sh --profile <name> <target-dir>` and work there.
 
 ## Layout
 
 ```
-PLAYBOOK.md            The method: kickoff → iteration loop → close-out. The main read.
-ROLES.md               The agent roster, briefing template, parallelism, lifecycle.
-RULES.md               The load-bearing rules; each with the incident that produced it.
+spine/                 The method. Stack-agnostic and complete on its own.
+  PLAYBOOK.md            kickoff → iteration loop → close-out. The main read.
+  ROLES.md               lead / builder / reviewer; briefing, parallelism, lifecycle, worktrees.
+  GATES.md               what a gate is, how to report one, every way one has lied.
+  RULES.md               the load-bearing rules, each with the incident that bought it.
+  templates/             everything bootstrap.sh installs:
+    project/               MANDATE, STATE, ROADMAP, TEAM + the one spec template
+    claude/agents/         builder, code-reviewer, integration-engineer → .claude/agents/
+    claude/commands/       /kickoff /iteration-start /iteration-handback /iteration-close /catchup
+    claude/hooks/          the no-code-comments hook → .claude/hooks/
+    claude/settings.json   the PreToolUse wiring for that hook
+    CLAUDE.md IDEA.md CATCHUP.md human-followups/README.md ci.yml
+profiles/              What the spine cannot know: commands, driver, lanes, traps.
+  README.md              the contract a profile satisfies, and how to write one
+  native-mobile/         PROFILE.md + RULES.md (thick — extracted from a shipped project)
+  web/                   PROFILE.md + RULES.md (thin, and says so)
+bootstrap.sh           Installs spine + optional profile. Idempotent and non-destructive.
 START_HERE.md          Copy-paste prompts for every phase.
-bootstrap.sh           Installs the scaffolding into a project (idempotent, non-destructive).
-templates/
-  project/             The durable-memory docs (MANDATE, STATE, ROADMAP, DECISIONS, TEAM,
-                       DESIGN_NOTES) + the three per-iteration spec templates.
-  claude/agents/       Role sub-agent definitions → .claude/agents/
-  claude/commands/     /kickoff, /iteration-start, /iteration-close, /catchup → .claude/commands/
-  CLAUDE.md            Repo-guide template for the new project.
-  IDEA.md              The idea-brief template the owner fills in.
-  CATCHUP.md           The honest, code-verified status-overview template.
-  github/ci.yml        CI shape: install → typecheck → test → lint → build the real artifact.
 ```
 
 ## Conventions for editing the method
 
-- **Domain-agnostic.** Nothing here may assume a product type — web, API, CLI, mobile, data,
-  library. Where a step needs adapting, say how (see `PLAYBOOK.md` §10).
-- **Every rule in `RULES.md` carries its incident.** A rule without the story behind it gets
-  ignored the first time it's inconvenient. If a new rule has no incident, it's an opinion — put
-  it in `PLAYBOOK.md` instead.
-- **Templates are scaffolding, not prose.** Angle-bracket placeholders, section headers that force
-  the right questions, and inline notes on *why* a section exists.
-- **Keep `bootstrap.sh` non-destructive.** It must stay safe to run in an existing repo.
-- Changes to the method come from real projects. When an iteration teaches a transferable lesson,
-  it graduates from that project's `DECISIONS.md` into `RULES.md` here.
+- **The spine is stack-agnostic.** Nothing in `spine/` may assume a product type — web, API, CLI,
+  mobile, data, library. If a statement needs a toolchain to be true, it belongs in a profile.
+- **A profile adds; it never contradicts.** If a profile needs to overrule a spine rule, the spine
+  rule is wrong — fix it there.
+- **Every rule in `spine/RULES.md` carries its incident.** A rule without the story gets ignored the
+  first time it is inconvenient. If a new rule has no incident, it is an opinion — put it in
+  `PLAYBOOK.md` instead.
+  - **And the incident stays here.** The project's own `TEAM.md` gets the rule only; that file is
+    loaded into every session forever, where the story is a tax. *Keep the rule, cut the story* is
+    the pruning rule for a project, not for this repo.
+- **The bar for a profile trap is that it cost an hour and will cost it again.** Not a general
+  caution, and not something the stack's own documentation already says clearly. If you cannot name
+  the hour it cost, leave it out.
+- **Keep a profile honest about its own thinness.** A short profile that names its gaps beats a
+  padded one, because the next session will trust whatever it finds here.
+- **Templates are scaffolding, not prose.** Angle-bracket placeholders, headers that force the right
+  questions, and inline notes on *why* a section exists.
+- **Keep `bootstrap.sh` non-destructive and drive it after changing it.** Run it into a throwaway
+  directory, twice, and check the second run creates nothing.
+- **Changes to the method come from real projects.** When an iteration teaches a transferable lesson,
+  it graduates into `spine/RULES.md` or a profile — with its incident.
+
+## Remote
+
+`git@github.com-cdwd:ChromeDomeWebDesigns/agentic-project-primer.git` — the CDWD identity. Never the
+bare `git@github.com:` host; it resolves the wrong key.

@@ -1,0 +1,54 @@
+---
+description: Hand a finished iteration back to the owner for review — the standard gate before close-out.
+---
+
+Hand iteration $ARGUMENTS back to the owner.
+
+**This is a standard step in every iteration, not a courtesy.** The loop does not advance until the
+owner has reviewed. Do not open the next iteration, and do not run `/iteration-close`, before this.
+
+## 1. Confirm it is actually reviewable
+
+- All planned PRs merged, **gates green LOCALLY on a clean checkout — there is no CI.** Report the
+  command and the pushed SHA; state e2e as green / red / NOT-RUN.
+- Integration has driven the real build end to end.
+- Nothing half-wired that would waste the owner's review time.
+
+If something is incomplete, say so up front rather than handing over a build that will generate
+follow-ups about known gaps.
+
+## 2. Make sure the round has a follow-ups directory
+
+`human-followups/<round>/`, where a round is this iteration or the release it belongs to. **Create it
+with only a README if it does not exist, and never resurrect a shape the owner deleted.** The owner fills it in
+whatever form suits them; raw and specific beats tidy and vague. The Lead's own judgement calls go in
+as they are taken, which is earlier than this step.
+
+## 3. Post the review packet
+
+Not a status dump — something the owner can **use**:
+
+- **What shipped**, in plain language. Not PR numbers: what can they now do that they could not before.
+- **How to see it.** The exact commands, the route, any seed data needed.
+- **The acceptance criteria with results** — numbered, pass/fail, and *how* each was verified.
+- **What was deliberately left out**, and why.
+- **What is worth a second opinion** — name the specific calls where you want their judgement rather
+  than making them hunt.
+- **Anything you are not confident about.** Honesty here is the whole point of the gate.
+- **Every owner directive this iteration recorded, quoted verbatim, for him to confirm.** List each
+  quote with what was built on it. **This is the only claim in the method that no reviewer can check** —
+  every other Lead claim resolves to a symbol or a command, and a quoted directive resolves to nothing.
+  The owner is the only instrument that can read this gauge, and it costs him one pass down a short
+  list.
+
+## 4. Ask for the follow-ups
+
+Tell the owner he can write a change-list at `human-followups/<round>/<topic>.md` in whatever form
+suits him. Where his list disagrees with a spec, **his list wins**.
+
+"Nothing, ship it" is a complete answer. **An empty handback advances the loop; a skipped one does
+not.**
+
+## 5. Then wait
+
+Stop here. The next move is the owner's. When he comes back, run `/iteration-close`.

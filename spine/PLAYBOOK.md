@@ -1,0 +1,205 @@
+# The Playbook
+
+The method end to end: kickoff → iteration loop → close-out. Read this first, then `ROLES.md`,
+`GATES.md` and `RULES.md`. Then read the profile for what you are building.
+
+---
+
+## The one-page version
+
+1. A **lead session** orchestrates short-lived **builder** and **reviewer** sub-agents. It writes the
+   spec, staffs the work, arbitrates, merges, and hands back. It writes no product code.
+2. All durable context lives in **`project/`** — mandate, state, roadmap, team — so a fresh session
+   in three weeks starts as informed as the one that wrote it. It is **rewritten**, not appended to.
+3. Work ships in **iterations**: a numbered slice with a one-line goal, numbered acceptance criteria,
+   and a status.
+4. Each iteration starts with **one spec document**, capped, written by the lead. Where the iteration
+   adds a surface, **the artifact the owner approved is the design spec** and no second document is
+   written. **The interface contract is code.**
+5. Builders run **in parallel**, one per PR, each in its own worktree.
+6. Every PR merges on **two greens**: a reviewer's APPROVE and a **green gate reported with its
+   command and its pushed SHA**.
+7. **A review with no driven control is not a review.** The reviewer produces a red it caused or says
+   why none was possible. This is the load-bearing step; everything else is scheduling.
+8. **Every iteration ends by being handed back to the owner**, who uses it and optionally writes a
+   change-list that outranks the specs. The loop does not advance until that happens.
+
+---
+
+## Session 0 — Kickoff
+
+### You write an idea brief
+
+`IDEA.md`: what it is, who it is for, what it must never do, the constraints you already know, and
+the non-goals. Long is fine — it is read completely, once, and it is the compass for every iteration
+after.
+
+### The agent interrogates before it plans
+
+It goes to plan mode and comes back with **questions**, grouped, each with its own recommendation,
+and each marked if it is a one-way door. It also states what it would **push back on**. Fifteen
+questions now beats discovering it in iteration seven.
+
+### The agent proposes
+
+- **The architectural bet** — the one decision everything else leans on. What it buys, what it costs,
+  and what would have to be true for it to be wrong.
+- **The stack**, with reasoning tied to the brief's constraints, separating where it is choosing from
+  where you already fixed it.
+- **Pillars** — 5–8 **falsifiable** statements that must stay true. A pillar you cannot falsify is a
+  slogan, and a pillar that names a mechanism will outlive the mechanism.
+- **Non-goals**, explicit.
+- **The iteration roadmap** — It.0 Foundation plus numbered slices, each with a one-line goal. If a
+  goal needs a paragraph, split it.
+
+Approve the plan before anything is written.
+
+### Then `project/`, before any product code
+
+`MANDATE.md`, `ROADMAP.md`, `TEAM.md`, `STATE.md`, and the root `CLAUDE.md`. **No decision log** —
+see `RULES.md`, *rewrite the record; do not append to it*.
+
+Install the **no-comments hook** and drive it once with a planted violation. Decide and record
+**whether this project has a runner** (`GATES.md`).
+
+### Iteration 0 is always Foundation
+
+Scaffolding, module boundaries, tooling, and:
+
+- **The gates green on day one**, including a build of the real deployable artifact.
+- **A real test command for every layer that exists.** Never a no-op that exits 0.
+- **The architectural bet enforced by a lint rule, not by a convention**, wherever it can be. If the
+  bet is "one writer", a rule that fails the build on a second writer is worth more than any amount
+  of prose, because the failure mode — silent divergence — is invisible.
+- `project/` committed.
+
+No features.
+
+---
+
+## The iteration loop
+
+### 1 — Spec
+
+**One document**, written by the lead, docs only. A second specification document is a
+REQUEST-CHANGES.
+
+- **Cap it, and make the cap a command** rather than a sentence. A rule nobody can run is a rule
+  everybody re-derives: one project's cap drew four different numbers from four agents until it
+  shipped the measuring command in the template.
+- It says only what the code and the artifact cannot: what the owner decided, how we build, what
+  *done* means, and what will bite.
+- **Numbered acceptance criteria**, independently checkable, each assigned to a role that is actually
+  staffed.
+- **Write a criterion after the ruling, never from a paraphrase of it.** Criteria drafted from the
+  owner's words alone invent sites and misattribute the ask.
+
+Where the iteration adds a surface, the owner approves an **artifact** first and the spec points at
+it; where it adds none, there is no artifact and the spec says so. Do not invent one to satisfy a
+step.
+
+### 2 — Build, in parallel
+
+One builder per PR, own worktree, real install. **One coherent change per PR**, and the change lands
+whole — the data model a screen needs lands with it.
+
+### 3 — Verify
+
+Integration drives the real artifact and reports criterion by criterion: what it ran, what it saw,
+pass or fail. "Looks good" is not a report.
+
+### 4 — Review
+
+The reviewer drives a control. See `ROLES.md` and `GATES.md`. This step is the product.
+
+### 5 — Merge
+
+**Two greens.** A PR does not merge on a NOT-RUN: that is a third *answer*, never a third *pass*.
+Integration's run is the one that closes it, **on the head that actually merges**.
+
+### 6 — Handback
+
+**Standard, every iteration — not a courtesy.** The loop does not advance until the owner has
+reviewed.
+
+Post a packet they can **use**: what shipped in plain language (not PR numbers — what can they now do
+that they could not before), exactly how to see it, the criteria with results and *how* each was
+verified, what was deliberately left out, the specific calls you want their judgement on, and
+anything you are not confident about.
+
+**And every owner directive the iteration recorded, quoted verbatim, for them to confirm.** It is the
+only claim in the whole method that no reviewer can check.
+
+Then **stop**. The next move is theirs. "Nothing, ship it" is a complete answer; an empty handback
+advances the loop, a skipped one does not.
+
+### 7 — Close out
+
+**Triage the owner's follow-ups first, before anything else.** Every item into exactly one class,
+out loud — silence on an item is how a real request becomes a forgotten one:
+
+| Class | Where it goes |
+|---|---|
+| **Fix now** | The iteration is not done — reopen it |
+| **Next iteration** | The next spec |
+| **Carve out** | Its own iteration. Never blow the guardrail |
+| **Carry-forward** | `STATE.md`'s open work, with enough detail to act on cold |
+| **Won't do** | Said plainly with the reason, to their face |
+
+Report the triage back; their reclassification wins. **A ruling covers what it says, not what sits
+beside it** — check the ruling's own words both ways before adding to or removing from the owner's
+decision list.
+
+Then update `STATE.md` (**enumerate its sections before you edit and diff the row set afterwards**;
+never replace a section wholesale), flip the roadmap, and give an honest two-line retro: what the
+roster caught that no gate would have, what was re-derived versus trusted, and anything reported
+green without being verified.
+
+**Close-out is not paperwork.** It is the reason the next session does not cost an hour of
+re-explaining. Do it while the context is still in your head.
+
+---
+
+## PR discipline
+
+- **One coherent change per PR**, with its tests and its schema.
+- **Feature branch → PR → review → merge.** Squash or not, consistently.
+- **Commit and push only as work completes.** No force-pushing a shared branch without the owner
+  saying so.
+- **Verify the branch before every commit.** A sub-agent without a worktree can switch the lead's
+  branch out from under it.
+- **Temporary artifacts go to a scratch directory, never the repo root**, and are deleted **by name**
+  when the check is done — the directory is shared with every other agent, so a glob delete takes
+  somebody else's evidence.
+- **Never put a read and a cleanup in the same command.** A failing artifact is the only copy of its
+  own explanation.
+
+## Scope change
+
+An iteration's guardrail is the scope boundary, and the answer to "this is bigger than we thought" is
+**carve it out**, never cram it in. A phase boundary is worth stating as a question the work can be
+asked: one project used *does it enter, edit or read back one record?* versus *does it encrypt data,
+move data, or act on the collection wholesale?* — and that one question settled every scope dispute
+for two phases.
+
+**Tombstone a dropped or renumbered item in place.** A numbered row deleted with the rest renumbered
+repoints every later citation while each still resolves to a real row — the only failure of its kind
+with no local symptom.
+
+## Definition of done
+
+- [ ] Every numbered criterion verified by someone who did not build it
+- [ ] Every guardrail checked and holding
+- [ ] The gate green, reported with its command and its pushed SHA, e2e as green/red/NOT-RUN
+- [ ] Integration drove the real build end to end
+- [ ] New behavior has pins **proven** red by reverting the behavior
+- [ ] The owner has reviewed it, and their follow-ups are triaged and placed
+
+If a box is unchecked, say so plainly rather than closing anyway.
+
+## Adapting this
+
+The spine is the loop, the roster, the gate discipline and the rules. **Everything stack-specific
+belongs in a profile** — the commands, what integration drives, the lane rules, the platform traps.
+See `../profiles/README.md` for what a profile owes, and write one the first time a trap costs you an
+hour.

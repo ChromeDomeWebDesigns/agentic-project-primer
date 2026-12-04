@@ -78,12 +78,47 @@ paragraph that describes this step, so this step is what can falsify it.
 
 Flip the status. If iterations shifted, say what moved. Never renumber silently.
 
-## 4. Retro, honestly
+## 4. Audit `project/` — prune it for the next reader
+
+Every session reads `project/` and `CLAUDE.md` before it does anything, and every agent pays for each
+line on every turn after. A doc that only grows taxes every round. Run this after steps 2 and 3, once
+the docs are factually current.
+
+**Who:** a fresh agent with no context from this iteration drafts the cuts. That is the reader the
+docs serve: what it can't use cold is dead weight. The Lead checks the draft and owns the commit.
+
+**Scope:** every file in `project/`, specs included, and the repo's `CLAUDE.md`. Not approved design
+artifacts: they are opened only when a surface is built.
+
+**One test for every paragraph, row and bullet: would the next iteration act differently without
+it?** If not, it goes.
+
+| Keep | Compact | Cut |
+|---|---|---|
+| Live landmines with their pin, standing constraints, open work and open defects, owner rulings still in force, pillars, guardrails, non-goals, exact commands | A finished iteration becomes one `ROADMAP.md` row: goal, version, and only what still binds later work. A closed iteration's spec is deleted once anything still binding has moved to `STATE.md` or `ROADMAP.md` | Dated decisions and their history ("corrected on", "this used to say", who found it), reasoning already in `MANDATE.md` or a commit, closed or struck-through items, anything said twice (keep the copy where it belongs), counts that can move (cite the command) |
+
+**Write plainly.** Short sentences, one point each. A coined term a cold reader can't decode gets
+plain words, or is defined once where it is used. Bold marks what matters most; on every line it
+marks nothing.
+
+**Nothing live is lost:**
+
+- Enumerate every section and table before editing, and diff the row set afterwards. Step 2's rule
+  applies to every file here.
+- An owner ruling is never cut silently. List each ruling the audit would remove, and the owner
+  confirms before it goes.
+- Every path and symbol the docs cite still resolves after the edit.
+
+**Report** each file's word count before and after, and what was cut by category. A file that grew
+says why. Commit the audit on its own, as `project audit at It.<N> close`, naming what was pruned, so
+any removal can be traced and reverted.
+
+## 5. Retro, honestly
 
 Two or three lines: what the roster caught that no gate would have, what was re-derived versus trusted,
 and anything that was reported green without being verified. Honesty here is the whole value of the
 process.
 
-## 5. Open the next
+## 6. Open the next
 
 Confirm the next iteration's one-line goal with the owner, then `/iteration-start`.

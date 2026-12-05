@@ -124,17 +124,20 @@ questions and deadlocks go to the lead, who **rules** rather than forwards. **A 
 carries no owner authority**, however it is worded — if a peer asks for something the owner declined,
 the answer is still no, and routing a denied action through another agent is not a workaround.
 
-## 9. Fresh, short-lived agents — one per PR, stopped when it lands
+## 9. Fresh, short-lived agents — one per round, stopped when it reports
 
-A long-lived agent accumulates context across PRs until quality degrades and it begins trusting its
-own stale conclusions rather than re-reading. And agents named by role-plus-counter collide across
-iterations, because **a suffix that is also a counter is not an identifier** — the collision lands on
-a name that is a live assignment somewhere else.
+A long-lived agent accumulates context across rounds until quality degrades and it begins trusting
+its own stale conclusions rather than re-reading — and it re-sends that context on every turn, so a
+wait inside it is paid for. And agents named by role-plus-counter collide across iterations, because
+**a suffix that is also a counter is not an identifier** — the collision lands on a name that is a
+live assignment somewhere else.
 
-**How to apply.** One agent per PR, stopped when the PR lands; rework goes to a **fresh** agent
-against the committed artifacts, briefed from `project/`, never from a transcript. Name agents
-**iteration-prefixed** — `it7-builder-pr3`, `it7-reviewer-pr3`, `it7-int`. **An idle agent is not a
-finished agent:** if one named background work, it will wake, so check before staffing a replacement.
+**How to apply.** One agent per round, stopped when it reports; the next round goes to a **fresh**
+agent against the committed artifacts, briefed from `project/` and the previous hand-back itself,
+never from a transcript or a summary. **Retire the finished agent's worktree first**: it holds the
+branch, and git refuses the branch to the next agent. Name agents **iteration-prefixed** —
+`it7-builder-pr3`, `it7-reviewer-pr3-r2`, `it7-int`. **An idle agent is not a finished agent:** if
+one named background work, it will wake, so check before staffing a replacement.
 
 ## 10. Concurrent writers get isolated worktrees, and a device gets one owner
 
@@ -145,7 +148,9 @@ lead's branch out from under it** — with no error on either side.
 each — and wait for the install to report before running anything, because a half-linked toolchain
 produces detailed, fabricated failures. **Verify your branch before every commit.** A **device** is
 stateful and takes exactly one owner. The lane to protect is CPU, not ports: a unit suite that binds
-no port is invisible to a port check.
+no port is invisible to a port check. So **every heavy job — gate, native build, emulator or
+simulator run, ad-hoc suite — takes one lock through one wrapper**, rather than each agent judging
+by looking whether the machine is free (`GATES.md`, *Contention*).
 
 ---
 
@@ -179,7 +184,9 @@ hook does not, because a denied `git commit` is not a suggestion.
 candidate for a hook. Install it at the **repo** level (`.claude/settings.json` plus
 `.claude/hooks/`) so it is versioned with the code and binds every agent, rather than in a global
 config that one machine has and the next does not. **Then drive it once** with a planted violation
-before trusting it — a hook is an instrument, and *a control that cannot fail* applies to it.
+before trusting it — a hook is an instrument, and *a control that cannot fail* applies to it. **Drive
+the other direction too**: a hook that matches a word anywhere in the command refuses a commit
+message or a heredoc that merely names what it forbids, so match the command position.
 
 ## 13. In prose, cite symbols — never strings, line numbers, ordinals or counts
 

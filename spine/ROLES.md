@@ -21,6 +21,30 @@ manager and the designer. They do not review code.
 > **Add a role when a specific check is owed to somebody and nobody holds it**, never to fill a
 > column.
 
+## Model by role
+
+**Every agent definition names its model.** An agent with none runs on the session's model, so every
+turn — the `git status` included — is priced as judgment.
+
+| Agent | Model |
+|---|---|
+| **Reviewer** | The strongest |
+| **Builder** | The strongest |
+| **Light builder** | A cheaper one, and only on light work |
+| **Integration** | May run on a cheaper one |
+
+**Light work is work whose brief names every change**: a census or lint fix, a formatting pass, a
+rebase or merge followed by a gate, a planted control spelled out, verbatim copy. **If the brief
+cannot name every change, it is not light work**, however small it looks. Anything touching crypto,
+sync, the data model, config or deploy surfaces, and any new file whose design the brief does not
+spell out, goes to a builder on the strongest model.
+
+*Why:* a cheaper model handed a decision makes one rather than stopping, and the reviewer catching
+it looks like the process working. **A light builder that stops at something its brief did not cover
+has done its job**; the next round goes to a builder.
+
+The Lead writes the model choice per PR into the spec, so it can be audited at close.
+
 ---
 
 ## The lead
@@ -53,10 +77,20 @@ Both extremes fail in opposite directions: see `RULES.md`, *builder and reviewer
 
 ## Parallelism and lifecycle
 
-- **One agent per PR, one round: brief → work → report → stopped.** Not resumed. Rework goes to a
-  **fresh** agent against the committed artifacts.
-- **Brief from `project/`, never from a transcript.** If an agent needs to know what an earlier agent
-  decided, that is what the durable docs are for.
+- **One agent per round: brief → work → report → stopped.** Not resumed, and not kept waiting for a
+  review, a lane or the next round. The next round on the same PR is a **fresh** agent against the
+  committed artifacts. A long-lived agent carries its whole context on every turn and starts trusting
+  its own stale conclusions.
+- **Brief from `project/` and the previous round's hand-back itself** — never from a transcript, and
+  never from a summary of the hand-back. A summary drops what it did not think mattered, and the loss
+  then traces to nobody.
+- **Retire the finished agent's worktree before staffing the next round on its branch.** A worktree
+  holds its branch checked out, so git refuses the branch to the fresh agent, which then works on a
+  stale base or in the shared checkout.
+- **Nobody polls.** Agents run anything long in the background and wait for its completion
+  notification. A hook refuses a `sleep` over a few seconds, a `while` or `until` loop that sleeps,
+  and `watch` — a poll is a paid turn that learns *not yet*. Read several files in one turn, not one
+  per turn.
 - **Name agents iteration-prefixed** — `it7-builder-pr3`, `it7-reviewer-pr3`, `it7-int`. Never a bare
   role-plus-counter: a suffix that is also a counter is not an identifier, and those collide.
 - **Concurrent writers get isolated worktrees**, each with a real install, and you wait for the
@@ -85,11 +119,11 @@ document. Then read the code in the area you are changing, not the docs describi
 <the project's non-negotiables that this change can plausibly violate>
 
 ## Gate before you push
-<the full chain, from the profile>
+<the gate script and the tier: fast for an intermediate round, full when this head merges>
 
 ## Report back
 What you built, the names that now carry the contract and where they landed, which pins you
-drove red and how, the gate with its command and pushed SHA, the e2e as green/red/NOT-RUN,
+drove red and how, the gate's tier, pushed SHA and record path, the e2e as green/red/NOT-RUN,
 and anything you could not verify.
 ```
 
@@ -103,8 +137,11 @@ assignment to an unstaffed role is a check owed by nobody**.
 Owns one coherent change end to end: the schema, the logic, the surface, and the tests that pin it,
 in one PR. **The data model a screen needs lands with it** — no throwaway view model, no later
 rewiring pass. Prefer additive: a derived value beats a stored one, a stored one beats a migration.
-Publishes the contract by **landing the exported types and the tests**, never as a document. Runs the
-full gate before pushing and reports it with its command and its pushed SHA.
+Publishes the contract by **landing the exported types and the tests**, never as a document. Pushes,
+then runs the gate script at the tier the brief names, and reports its pushed SHA and record path.
+
+A **light builder** takes one round of light work on a branch someone else built, changes exactly
+what the brief names, and stops to report anything the brief did not decide.
 
 ### Reviewer
 
@@ -112,7 +149,8 @@ full gate before pushing and reports it with its command and its pushed SHA.
 itself rather than reading a report of it; asks of each guardrail *how could this be violated with
 nothing going red?*; drives every guard the PR adds or relies on; and re-derives from the code,
 including the lead's claims. Holds merge rights, and **caps a finding at a sentence and a command** —
-the command is the evidence.
+the command is the evidence. **Where the builder's gate record covers the identical SHA at the tier
+the brief names, reads it instead of re-running** — and still drives its own control.
 
 Verdicts: **APPROVE** · **APPROVE-WITH-NITS** (merge; the nits become tracked follow-ups) ·
 **REQUEST-CHANGES** (blocks, and says exactly what must change). Distinguish gating issues from nits;

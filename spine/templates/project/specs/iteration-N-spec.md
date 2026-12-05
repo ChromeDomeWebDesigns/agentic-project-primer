@@ -57,8 +57,8 @@ owner's words alone invent sites and misattribute the ask.
 The PR sequence. **One coherent change per PR**, and **the screens land the real schema** — no
 throwaway adapters.
 
-A PR merges on **TWO** greens — reviewer APPROVE and a **green LOCAL gate**, reported with its command
-and its pushed SHA, the e2e stated as one of **green / red / NOT-RUN**. **A PR does not merge on a
+A PR merges on **TWO** greens — reviewer APPROVE and a **green full-tier gate record at the SHA that
+merges**, the e2e stated as one of **green / red / NOT-RUN**. Rounds before it run the fast tier. **A PR does not merge on a
 NOT-RUN:** it is a third *answer*, never a third *pass*. Integration's run is the one that closes it,
 **on the head that actually merges**.
 
@@ -66,9 +66,12 @@ NOT-RUN:** it is a third *answer*, never a third *pass*. Integration's run is th
 per-PR questions go into the round's follow-ups directory **as they are taken**, never written from
 memory at the end.
 
-| PR | What | Gate |
-|---|---|---|
-| | | |
+The Builder column is `builder` or `builder-light`, and `builder-light` only where the brief can name
+every change.
+
+| PR | What | Builder | Gate |
+|---|---|---|---|
+| | | | |
 
 ## 4. Acceptance criteria
 

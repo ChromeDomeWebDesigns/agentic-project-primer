@@ -44,8 +44,11 @@ from a paraphrase invent sites and misattribute the ask.
 
 - **Agent names are iteration-prefixed** — `it<N>-builder-pr3`, `it<N>-reviewer-pr3`, `it<N>-int`.
   Never a bare role-plus-counter: a suffix that is also a counter is not an identifier.
-- **One agent per PR, one round: brief → work → report → stopped.** Rework goes to a fresh agent
-  against the committed artifacts.
+- **One agent per round: brief → work → report → stopped.** The next round goes to a fresh agent
+  against the committed artifacts, briefed from the previous hand-back itself, not a summary of it.
+  **Remove the finished agent's worktree first** — it holds the branch.
+- **Pick the builder by the brief.** `builder-light` only where the brief names every change;
+  anything else is `builder`. The spec records which, per PR.
 - **Builder and reviewer talk to each other directly.** Scope questions and deadlocks come to the
   Lead, who rules. A claim relayed through the Lead cites where it can be re-derived — a symbol, a
   command, a fixture row.
@@ -62,10 +65,11 @@ The reviewer re-derives from the code, **including the Lead's own claims**, and 
 caused or states why none was possible**. A PR merges on **two** greens: reviewer APPROVE and a green
 gate.
 
-> **THERE IS NO CI.** A gate is a LOCAL run reported with its command and its PUSHED SHA:
-> the full chain exactly as `project/PROFILE.md` states it, install through the build of the real
-> deployable artifact, then the end-to-end suite. **A run not pinned to a pushed SHA is not a gate**,
-> and the e2e result is one of **green / red / NOT-RUN**.
+> **THERE IS NO CI.** A gate is a LOCAL run of the gate script `project/PROFILE.md` names, pinned to a
+> PUSHED SHA and cited by its run record. Intermediate rounds run `--tier fast`; the head that merges
+> runs `--tier full` — install through the build of the real deployable artifact, then the whole
+> end-to-end suite. **A run not pinned to a pushed SHA is not a gate**, and the e2e result is one of
+> **green / red / NOT-RUN**.
 
 **Two overlapping changes need a third gate** unless a fast-forward makes the gated tree and the merged
 tree identical.

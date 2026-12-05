@@ -9,7 +9,7 @@ Agentic Project Primer — bootstrap a project with the method's scaffolding.
   bootstrap.sh [--profile <name>] [target-dir]     (default target: current directory)
   bootstrap.sh --list-profiles
 
-Installs the SPINE (the loop, the roster, the gate discipline, the hook) and, when a profile is
+Installs the SPINE (the loop, the roster, the gate discipline, the hooks) and, when a profile is
 named, that profile's reference and templates on top.
 
 Idempotent and non-destructive: any file that already exists is left alone and reported as
@@ -91,7 +91,7 @@ if [ -n "$PROFILE" ]; then
 fi
 
 echo
-echo ".claude/ — agents, commands, and the hook that binds them all"
+echo ".claude/ — agents, commands, and the hooks that bind them all"
 for f in "$PRIMER"/spine/templates/claude/agents/*.md; do
   copy "$f" ".claude/agents/$(basename "$f")"
 done
@@ -99,6 +99,7 @@ for f in "$PRIMER"/spine/templates/claude/commands/*.md; do
   copy "$f" ".claude/commands/$(basename "$f")"
 done
 copy "$PRIMER/spine/templates/claude/hooks/no-code-comments.sh" ".claude/hooks/no-code-comments.sh"
+copy "$PRIMER/spine/templates/claude/hooks/no-polling.sh" ".claude/hooks/no-polling.sh"
 copy "$PRIMER/spine/templates/claude/settings.json" ".claude/settings.json"
 
 if [ -n "$PROFILE" ] && [ -d "$PRIMER/profiles/$PROFILE/templates/claude/agents" ]; then
@@ -129,7 +130,9 @@ Next:
 Before any product code, the kickoff must settle two things and write them down:
   - Does this project have a runner? If not, delete any CI workflow and gate LOCALLY, with the
     command and the pushed SHA. See $PRIMER/spine/GATES.md.
-  - Drive the no-comments hook once with a planted violation. An unproven hook is not a gate.
+  - Drive the no-comments and no-polling hooks once each with a planted violation. An unproven
+    hook is not a gate.
+  - Build the gate script and the lane wrapper to the description in $PRIMER/spine/GATES.md.
 
 A CI workflow shape, if you have a runner:
   $PRIMER/spine/templates/ci.yml  ->  .github/workflows/ci.yml

@@ -102,3 +102,14 @@ stored flag cannot distinguish that from the user declining.
 **How to apply.** **Report iOS and Android separately, always, and never as an average.** Where a
 stored flag cannot distinguish "declined" from "never possible to ask", **measure the screen rather
 than inferring from the flag.**
+
+## A smoke tag belongs in the test title
+
+The fast tier selects its end-to-end subset by tag. The runner's tag option is an extra argument, and
+on a test with a long title it pushes the call past the formatter's width, so the formatter breaks
+the arguments onto their own lines and reindents the whole body. Every existing comment inside it
+lands in the diff as an added line, and the no-comments hook blocks a change that added no comment.
+
+**How to apply.** **Put the tag in the title** — `test('boots to ready @smoke', ...)` — and select it
+with `--grep @smoke`. The title changes on one line and the body does not move. Choose the subset by
+what it covers, not by which file it lives in.

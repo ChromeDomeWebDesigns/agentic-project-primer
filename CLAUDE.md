@@ -18,10 +18,10 @@ spine/                 The method. Stack-agnostic and complete on its own.
   RULES.md               the load-bearing rules, each with the mechanism that makes it bite.
   templates/             everything bootstrap.sh installs:
     project/               MANDATE, STATE, ROADMAP, TEAM + the one spec template
-    claude/agents/         builder, code-reviewer, integration-engineer → .claude/agents/
+    claude/agents/         builder, builder-light, code-reviewer, integration-engineer → .claude/agents/
     claude/commands/       /kickoff /iteration-start /iteration-handback /iteration-close /catchup
-    claude/hooks/          the no-code-comments hook → .claude/hooks/
-    claude/settings.json   the PreToolUse wiring for that hook
+    claude/hooks/          the no-code-comments and no-polling hooks → .claude/hooks/
+    claude/settings.json   the PreToolUse wiring for those hooks
     CLAUDE.md IDEA.md CATCHUP.md human-followups/README.md ci.yml
 profiles/              What the spine cannot know: commands, driver, lanes, traps.
   README.md              the contract a profile satisfies, and how to write one

@@ -41,8 +41,9 @@ installs the chosen profile there; fill in whatever it left as a placeholder, an
 command by running it** rather than transcribing it. If no profile was installed, write the file:
 the gate chain per stage, what integration drives, the lane rules, and the traps as you hit them.
 
-**Drive the no-comments hook once** with a planted comment before trusting it — `.claude/hooks/` and
-the `PreToolUse` matcher in `.claude/settings.json` are already installed. An unproven hook is not a
+**Drive the no-comments and no-polling hooks once each** with a planted violation before trusting
+them, and once with a command that only names what they forbid — `.claude/hooks/` and the
+`PreToolUse` matcher in `.claude/settings.json` are already installed. An unproven hook is not a
 gate, and a hook is the only way to make every agent behave the same way every time.
 
 ## 5. Iteration 0 — Foundation
@@ -55,6 +56,9 @@ Scaffolding, module boundaries, tooling, and:
   assumption rediscovers the answer the expensive way.
 - **A real test command for every layer that exists.** Never a no-op that exits 0, and never one that
   cannot report a third answer.
+- **The gate script and the lane wrapper**, built to the description in the primer's `GATES.md`:
+  two tiers, a JSON record per run outside the repo, refusals for a dirty tree and an unpushed SHA,
+  one lock for every heavy job. Drive each red once.
 - `project/` committed.
 
 No features. Then update `STATE.md` and open It.1.

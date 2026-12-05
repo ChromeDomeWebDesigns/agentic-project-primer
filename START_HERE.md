@@ -33,9 +33,9 @@ Fill in `IDEA.md`, then open Claude Code there and paste:
 > iteration roadmap.
 >
 > Once I approve, write `project/` and `CLAUDE.md` before any product code, then run iteration 0.
-> You are the lead; you do not build it solo and you write no product code. **Two things iteration 0
-> must settle and write down: whether this project has a runner, and the no-comments hook driven once
-> with a planted violation.**
+> You are the lead; you do not build it solo and you write no product code. **Three things iteration
+> 0 must settle and write down: whether this project has a runner, both hooks driven once with a
+> planted violation, and the gate script and lane wrapper built to `spine/GATES.md`.**
 
 ## 2. Existing project — adopt the method
 

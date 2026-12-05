@@ -23,7 +23,8 @@ other:
 - A SHA with no command does not say *what was checked*.
 
 So: **assert `git status --porcelain` is empty before and after, and that HEAD did not move.** Then
-report both halves. This works — and it only works written down.
+report both halves. This works — and it only works written down, which is why the gate script below
+asserts it rather than the agent.
 
 ## The shape of the chain
 
@@ -34,6 +35,67 @@ install → typecheck → test → lint → build the real deployable artifact
 Then the end-to-end suite, separately, because it is slow and because it must be reportable on its
 own. **The build is part of the gate**: a tree that typechecks and tests green can still fail to
 produce the thing you ship.
+
+## Two tiers: fast for a round, full for the merge
+
+**An intermediate round runs the fast tier. The head that merges runs the full tier, once.**
+
+- **Fast:** install, typecheck, the unit tests of the changed workspaces and of every workspace that
+  depends on them, the cheap repo-wide checks, lint, and a small tagged smoke subset of the
+  end-to-end suite. **A change to a file no workspace owns runs every workspace's tests**, because a
+  root config reaches all of them and has no dependency edge to trace.
+- **Full:** the whole chain and the whole end-to-end suite.
+- **A merge needs a green full-tier record at the exact SHA that merges.** A fast green on an
+  earlier head is a statement about a different tree.
+
+**Select the smoke subset by a tag, never by a file.** A file grows with every test added to it, so a
+fast tier built on one quietly becomes a full one. Tag the few tests that cover boot, the main read,
+one write round-tripped through storage, and navigation.
+
+**Name every known flake in `STATE.md`.** A fast-tier red that hits only a named flake is re-run
+alone before it counts; an unnamed one is chased as a defect.
+
+## The gate is a script, and every run writes a record
+
+**Every gate runs through one committed script, never a chain an agent types.** A typed chain drifts
+between agents, and its result lives only in a transcript.
+
+The primer ships no gate script, because the stages are the stack's. Build it on the foundation
+iteration to this description:
+
+- **It takes `--tier fast|full` and `--agent <name>`**, and refuses to run without both.
+- **It refuses a dirty tree and an unpushed SHA**, and records the refusal as the run's result. A tree
+  dirty after the run, or a HEAD that moved, reds it.
+- **It writes one JSON record per run, to one directory outside the repo**: SHA, branch, tier, agent,
+  the affected workspace set and why, and each stage's command, start, end, exit code and log path,
+  plus the end-to-end result as green / red / NOT-RUN. Outside the repo, because a record inside it
+  dirties the tree it checks, and every worktree must write to the same place. **Write it before the
+  first stage and rewrite it after each**, so a killed run leaves a record saying *running* rather
+  than nothing.
+- **It plans the fast tier from the diff against the merge base**: map each changed file to its
+  workspace, walk the dependency graph to every dependent, and take every workspace when a file
+  belongs to none. Documentation paths affect none.
+- **It takes the lane lock before its first stage** (see *Contention*), and records how long it
+  queued, so lane wait is never read as gate time.
+- **It checks that the test servers' ports are free before the end-to-end stage**, and records
+  NOT-RUN and reds when one is not. A stale server makes a browser suite run nothing and exit 0.
+
+**The record is the report's evidence: cite its path.** A reviewer facing the identical SHA at the
+tier the brief names **reads the builder's record and its stage logs instead of re-running**, and
+still drives its own control.
+
+### Aggregate failures without building shell strings
+
+A stage that runs several commands and reports every failure, not just the first, is tempting to
+build as one shell string: each command followed by `|| failed="$failed <command>"`, then
+`printf "$failed"`. **That greens a failing stage.** A command containing `"` closes the string
+early, so the assignment becomes an environment prefix on a stray word and never sets the variable.
+A `%` in the variable used as a format garbles the list. Neither reports an error.
+
+**Never interpolate a command into a shell string the gate builds.** Run each command as its own
+child process and collect the exit codes in the script, or record the failing command's index in the
+shell and print the names from the script's own list. Drive it once with a failing command that
+contains `"` and `%`, and see the stage red.
 
 ## Report every result as green / red / NOT-RUN
 
@@ -85,7 +147,8 @@ clothes.*
 
 - **Run the full-repo command, never the per-workspace one.** A repo-wide check often lives in one
   package and scans another, so an agent that runs the suite in the package it is editing sees green
-  and pushes a tree the full command reds.
+  and pushes a tree the full command reds. The fast tier runs per workspace only because the script
+  derives the set from the dependency graph and runs the repo-wide checks beside it.
 - **Lint from the repo root only.** A linter invoked inside a workspace can resolve a different
   config and false-positive a cross-package rule.
 - **Derive the workspace set from the script that checks it**, not from the architecture section of a
@@ -103,8 +166,16 @@ clothes.*
 doubt.** The only way a green lies is by omitting work, which the arm counts catch.
 
 **The lane to protect is CPU, not ports.** A unit suite that binds no port is invisible to a port
-check, so "nothing is listening" is not "nothing is running." While a full end-to-end run or a native
-build is in flight, nobody else runs a suite or a build.
+check, so "nothing is listening" is not "nothing is running."
+
+**Every heavy job takes the same lock, through one wrapper**: a gate, a native build, an emulator or
+simulator run, an ad-hoc test run. A rule saying who may run while something is in flight is checked
+by looking, and looking sees ports, not CPU. Heavy jobs outside the lock exhaust the machine and
+collide on ports, and the reds they produce read like defects.
+
+The lock is an atomic create — `mkdir` of a lock directory — holding the holder's pid, agent, SHA and
+start time. A waiter queues and names the holder once. **It takes the lock over only when the
+holder's pid is dead**, so a killed run never wedges the lane. Release it on exit and on interrupt.
 
 ## Two overlapping changes need a third gate
 
@@ -118,3 +189,16 @@ is owed. Where it is not, take the merge commit and gate the result.
   `ls-remote` beats a duplicate round.
 - **A commit that touches a shared spec or config invalidates every live branch's gate.** Batch those
   commits, or re-gate the branches.
+
+## What a gate cannot see
+
+**No tier boots the deployed artifact.** The end-to-end suite serves the build itself, and a local
+emulator of a cloud service models neither its permissions nor its cross-origin policy. So a hosting
+rule that drops a file, a service identity missing a role, or a cross-origin refusal passes every
+tier and fails only live. A permission refusal then surfaces as whatever error the client maps it
+to, which reads as a product bug.
+
+**A deploy is checked by booting the deployed site in a real browser** — or, with no web target, the
+released build on a real client — **and exercising every live service it uses**: sign in, a write,
+an upload and a download, each read back. Report it as its own result, green / red / NOT-RUN, beside
+the gate and never folded into it.

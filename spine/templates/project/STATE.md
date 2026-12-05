@@ -32,6 +32,10 @@ something an agent could waste an hour rediscovering.>
 - **Code comments are blocked by a hook.** `.claude/hooks/no-code-comments.sh` runs `PreToolUse` on
   `Bash` and denies a commit or push that adds a comment line. The exceptions and the
   `ALLOW_CODE_COMMENTS=1` override are in `TEAM.md`.
+- **Polling is blocked by a hook.** `.claude/hooks/no-polling.sh` refuses a long `sleep`, a sleeping
+  `while`/`until` loop and `watch`. Wait on background-command notifications.
+- **Gate records live in `<record directory outside the repo>`**, and every heavy job takes the lock
+  through `<lane wrapper>`.
 - **Counts are a command, never a figure here.** \<Name the command that prints the test totals.>
 - **\<Platform constraint>** — \<e.g. a frozen migration, a binding that cannot carry a type, a
   property that is inert on one platform.>
@@ -44,6 +48,8 @@ it must be served. A session that cannot start the app cannot verify anything.>
 ## Open defects — none blocking, each with its mechanism
 
 - **\<Defect>** — \<what is wrong, the mechanism, and why it is not blocking.>
+- **Known flake: \<test, by name>** — \<how it fails. A fast-tier red that hits only this is re-run
+  alone before it counts.>
 
 ## Open work
 

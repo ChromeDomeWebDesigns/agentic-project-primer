@@ -18,6 +18,20 @@ CI=1 npx playwright test
 real deployable artifact, and it belongs in the gate: a tree that typechecks and tests green can
 still fail to produce an app.
 
+**The chain above is the full tier.** The gate script (`spine/GATES.md`) runs it as
+`--tier full`, and runs the fast tier as:
+
+```sh
+npm ci && npm run typecheck
+npm run test --workspace <each affected workspace>   # plus the cheap root checks
+npm run lint
+CI=1 npx playwright test --project=chromium --grep @smoke
+```
+
+The affected set comes from each workspace's `package.json` dependencies, walked to every dependent.
+The script clears the web build directory before it starts, and checks the dev server and any
+emulator ports are free before the e2e stage.
+
 **Per-stage notes that have each cost a gate:**
 
 - **`npm test` at the repo root is the full-repo command.** Never the per-package one — repo-wide
@@ -51,8 +65,11 @@ and a read-only screencap is still exposed.
 ## Lane rules
 
 - **The lane is CPU, not ports.** A jest or vitest suite binds nothing, so a full suite is invisible
-  to a port check. While a full end-to-end run or a native build is in flight, nobody else runs a
-  suite or a build.
+  to a port check.
+- **Every native build and every simulator or emulator run takes the gate's lane lock**, through the
+  same wrapper as the gate — an `xcodebuild`, a Gradle build, an `expo run:*`, a native driver suite.
+  A native build saturates every core for minutes, and one outside the lock starves a gate into
+  timeouts that read like defects, while a second emulator collides with the first on its ports.
 - **One agent per device.** Always.
 - **Check the dev server port before an end-to-end run.** A stale bundler makes the browser suite run
   nothing and exit 0.

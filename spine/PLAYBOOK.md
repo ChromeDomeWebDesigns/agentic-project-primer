@@ -59,7 +59,8 @@ Approve the plan before anything is written.
 `MANDATE.md`, `ROADMAP.md`, `TEAM.md`, `STATE.md`, and the root `CLAUDE.md`. **No decision log** —
 see `RULES.md`, *rewrite the record; do not append to it*.
 
-Install the **no-comments hook** and drive it once with a planted violation. Decide and record
+Install the **no-comments and no-polling hooks** and drive each once with a planted violation, and
+once with a command that only names what it forbids. Decide and record
 **whether this project has a runner** (`GATES.md`).
 
 ### Iteration 0 is always Foundation
@@ -67,6 +68,9 @@ Install the **no-comments hook** and drive it once with a planted violation. Dec
 Scaffolding, module boundaries, tooling, and:
 
 - **The gates green on day one**, including a build of the real deployable artifact.
+- **The gate script, with both tiers and its run record, and the lane wrapper every heavy job goes
+  through** (`GATES.md`). Each driven red once — including the failure aggregation, with a command
+  that contains `"` and `%`.
 - **A real test command for every layer that exists.** Never a no-op that exits 0.
 - **The architectural bet enforced by a lint rule, not by a convention**, wherever it can be. If the
   bet is "one writer", a rule that fails the build on a second writer is worth more than any amount
@@ -101,7 +105,8 @@ step.
 ### 2 — Build, in parallel
 
 One builder per PR, own worktree, real install. **One coherent change per PR**, and the change lands
-whole — the data model a screen needs lands with it.
+whole — the data model a screen needs lands with it. **Each round is a fresh agent**, and the spec
+names which builder each PR gets (`ROLES.md`, *Model by role*).
 
 ### 3 — Verify
 
@@ -115,7 +120,8 @@ The reviewer drives a control. See `ROLES.md` and `GATES.md`. This step is the p
 ### 5 — Merge
 
 **Two greens.** A PR does not merge on a NOT-RUN: that is a third *answer*, never a third *pass*.
-Integration's run is the one that closes it, **on the head that actually merges**.
+Integration's run is the one that closes it, **on the head that actually merges**, and the gate
+record there is full tier. Rounds before it run the fast tier (`GATES.md`, *Two tiers*).
 
 ### 6 — Handback
 
@@ -190,7 +196,8 @@ with no local symptom.
 
 - [ ] Every numbered criterion verified by someone who did not build it
 - [ ] Every guardrail checked and holding
-- [ ] The gate green, reported with its command and its pushed SHA, e2e as green/red/NOT-RUN
+- [ ] The full-tier gate green at the merging SHA, reported with its record, e2e as green/red/NOT-RUN
+- [ ] Where it deployed, the deployed artifact booted on a real client and every live service exercised
 - [ ] Integration drove the real build end to end
 - [ ] New behavior has pins **proven** red by reverting the behavior
 - [ ] The owner has reviewed it, and their follow-ups are triaged and placed

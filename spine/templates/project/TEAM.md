@@ -19,18 +19,26 @@ Three roles. A round uses the ones it needs and no others.
 **Integration** is a builder that owns the running artifact and is the sole owner of any driving
 session — one agent per device, always. `PROFILE.md` says what it drives.
 
+**Every agent definition names its model.** Reviewer and builder: the strongest. `builder-light` on a
+cheaper one, only for work whose brief names every change — **if the brief cannot name every change,
+it is not light work.** Integration may run on a cheaper one. The spec names the builder per PR.
+
 The owner gives direction, rules on their own decisions, and reads evidence. They are the product
 manager and the designer. They do not review code.
 
 ## The loop
 
 1. The Lead writes the spec: numbered acceptance criteria, each naming who owns it.
-2. A builder takes one coherent change, builds it with its tests, runs the gate, pushes.
+2. A builder takes one coherent change, builds it with its tests, pushes, runs the fast tier.
 3. A reviewer verifies it, drives a control, and returns APPROVE / APPROVE-WITH-NITS /
    REQUEST-CHANGES.
-4. The Lead merges on two greens — the reviewer's approval and a gate reported with its command and
-   its pushed SHA.
+4. The Lead merges on two greens — the reviewer's approval and a green full-tier record at the SHA
+   that merges.
 5. At the iteration's close the Lead hands back to the owner.
+
+**One agent per round.** Each step above is a fresh agent that reports and stops. The next round is
+briefed from the previous hand-back itself, never a summary of it, and **the finished agent's
+worktree is removed before the next round is staffed**, because it holds the branch.
 
 **Builder and reviewer talk to each other directly.** The Lead arbitrates disputes and decides scope;
 it does not relay. A claim passed through the Lead arrives with the Lead's authority and none of the
@@ -61,6 +69,17 @@ A control's green is only as relevant as the property it exercises.
 
 **`PROFILE.md` holds the commands.** This section is the discipline.
 
+- **The gate is `<gate script> --tier fast|full --agent <name>`**, never a typed chain. It refuses a
+  dirty tree and an unpushed SHA, takes the lane lock, and writes one JSON record per run to
+  `<record directory outside the repo>`. The record is the report's evidence: cite its path.
+- **Fast tier, every intermediate round:** install, typecheck, the unit tests of the changed
+  workspaces and their dependents (every workspace when a root file changes), lint, and the
+  end-to-end tests tagged `<smoke tag>`. **Full tier, once, on the head that merges:** everything,
+  and all of the end-to-end suite. **A merge needs a green full-tier record at the merging SHA.**
+- **A reviewer facing an identical SHA reads the builder's record** instead of re-running, and still
+  drives its own control.
+- **Known flakes:** `<named in STATE.md, by test>`. A fast-tier red on one is re-run alone before it
+  counts.
 - **A gate is reported with its command and its pushed SHA** — both halves, because neither sees the
   other. Assert `git status --porcelain` empty before and after, and that HEAD did not move.
 - **State every result as exactly one of green / red / NOT-RUN.** An instrument that cannot say *I
@@ -79,6 +98,9 @@ A control's green is only as relevant as the property it exercises.
 - **Two overlapping changes need a third gate.** A green is a statement about one tree, and the
   merged tree is a third. Where a fast-forward makes the gated and merged trees identical, nothing
   more is owed.
+- **A deploy is checked live**, as its own result: boot the deployed artifact on a real client — a
+  real browser for a site — and exercise every live service it uses — sign in, a write, an upload and a download. No gate sees
+  hosting rules, cloud permissions or cross-origin policy.
 
 ## Code comments
 
@@ -119,8 +141,14 @@ count, a digest, a `file:line` — restate it correctly rather than stripping it
 
 ## Lanes and resources
 
-**The lane is CPU, not ports.** A suite that binds no port is invisible to a port check. While a full
-end-to-end run or a full build is in flight, nobody else runs a suite or a build.
+**The lane is CPU, not ports.** A suite that binds no port is invisible to a port check. So **every
+heavy job takes the one lock through `<lane wrapper>`** — a gate, a native build, an emulator or
+simulator run, an ad-hoc suite. A heavy job outside the lock exhausts the machine and collides on
+ports, and its reds read like defects.
+
+**Nobody polls.** `.claude/hooks/no-polling.sh` refuses a `sleep` over a few seconds, a `while` or
+`until` loop that sleeps, and `watch`. Run anything long in the background and wait for its
+completion notification. Read several files in one turn.
 
 **A stateful driver takes one owner.** Two agents can share a CPU and both get valid results; two on
 one device produce readings whose owner cannot be determined afterwards.

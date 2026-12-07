@@ -60,6 +60,29 @@ highest-volume claim-maker in the loop with nothing else checking it.
 **Escalate decisions, not status.** What reaches the owner is a choice only they can make, a pillar
 tension, a one-way door, or a blocker — with a recommendation attached.
 
+### Talking to the owner
+
+**The owner is far from the engineering, and every message to them is written for that distance.**
+They asked for an outcome; they did not choose the rules, the names or the trade-offs underneath it,
+and a message that makes them read those to find their question gets the wrong question answered —
+or none, because a list of ten calls reads as ten things to approve and the one that mattered is
+approved along with the rest.
+
+- **Say it in their words, not the code's.** What changed for them as a user, in plain language. No
+  symbol, file, check or branch name, and no table of internals, unless they ask. The precise
+  version lives in `project/` and in `human-followups/<round>/`, where the next session reads it.
+- **Lead with the answer.** Where we are, whether it worked, what happens next — in that order, and
+  short enough to read in one pass.
+- **Bring a decision only when it is theirs**: it changes what they see or can do, it spends their
+  money, it cannot be undone, or it reverses something they said. Everything else the lead decides,
+  records as its own call for them to overturn, and does not ask about.
+- **Frame each decision by its consequence for them, not by its mechanism.** State the question in
+  one sentence, then *why they care* — what they will see or lose under each answer — then the
+  recommendation. If the lead cannot say why the owner would care, it is not the owner's decision.
+- **One or two decisions, not a list.** A long list means the lead has not finished deciding.
+- **Honesty survives the translation.** A plain-language report still says what was not checked and
+  what the lead is unsure of; it says it in a sentence, not in a caveat table.
+
 ## Communication
 
 **The pair that shares a PR talks to each other directly**, with evidence attached. Scope questions

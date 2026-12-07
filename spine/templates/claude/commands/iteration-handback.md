@@ -26,15 +26,23 @@ as they are taken, which is earlier than this step.
 
 ## 3. Post the review packet
 
-Not a status dump — something the owner can **use**:
+Not a status dump — something the owner can **use**, written for someone far from the engineering.
+**Plain language throughout: no symbol, file, check or branch name, and no table of internals, unless
+they ask.**
 
-- **What shipped**, in plain language. Not PR numbers: what can they now do that they could not before.
+- **Where we are and whether it worked.** What can they now do that they could not before — or, if
+  nothing they can see has changed yet, say that first.
 - **How to see it.** The exact commands, the route, any seed data needed.
-- **The acceptance criteria with results** — numbered, pass/fail, and *how* each was verified.
+- **The decisions that are theirs — one or two, not a list.** A decision is theirs when it changes
+  what they see or can do, spends their money, cannot be undone, or reverses something they said. For
+  each: the question in one sentence, **why they care** (what they see or lose under each answer),
+  and your recommendation. If you cannot say why they would care, decide it yourself.
+- **The calls you made so they do not have to**, in one line, with where the list is. The list
+  itself — every judgement call, the acceptance criteria with results and *how* each was verified —
+  goes in `human-followups/<round>/`, not in the message.
 - **What was deliberately left out**, and why.
-- **What is worth a second opinion** — name the specific calls where you want their judgement rather
-  than making them hunt.
-- **Anything you are not confident about.** Honesty here is the whole point of the gate.
+- **Anything you are not confident about**, in a sentence each. Honesty here is the whole point of
+  the gate.
 - **Every owner directive this iteration recorded, quoted verbatim, for him to confirm.** List each
   quote with what was built on it. **This is the only claim in the method that no reviewer can check** —
   every other Lead claim resolves to a symbol or a command, and a quoted directive resolves to nothing.

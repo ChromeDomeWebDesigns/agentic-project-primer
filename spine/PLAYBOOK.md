@@ -128,10 +128,12 @@ record there is full tier. Rounds before it run the fast tier (`GATES.md`, *Two 
 **Standard, every iteration — not a courtesy.** The loop does not advance until the owner has
 reviewed.
 
-Post a packet they can **use**: what shipped in plain language (not PR numbers — what can they now do
-that they could not before), exactly how to see it, the criteria with results and *how* each was
-verified, what was deliberately left out, the specific calls you want their judgement on, and
-anything you are not confident about.
+Post a packet they can **use**, written for someone far from the engineering (`ROLES.md`, *Talking
+to the owner*): where we are and whether it worked, in plain language (not PR numbers — what can they
+now do that they could not before); exactly how to see it; the one or two decisions that are theirs,
+each with why they care and a recommendation; what was deliberately left out; and anything you are
+not confident about. The criteria with results, how each was verified, and the calls the lead took
+itself go in `human-followups/<round>/` for whoever wants the detail — not in the message.
 
 **And every owner directive the iteration recorded, quoted verbatim, for them to confirm.** It is the
 only claim in the whole method that no reviewer can check.

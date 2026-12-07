@@ -150,6 +150,15 @@ ports, and its reds read like defects.
 `until` loop that sleeps, and `watch`. Run anything long in the background and wait for its
 completion notification. Read several files in one turn.
 
+**How to wait: never end a turn on a running job.** A sub-agent that starts a job in the
+background and ends its turn is not woken when the job finishes; it sits until someone writes
+to it. Run the job in the foreground with the longest timeout the tool allows, or start it in
+the background, take its process id, and block on that process's exit (`caffeinate -i -w <pid>`
+on macOS, `tail --pid=<pid> -f /dev/null` on Linux), repeating the same command if it times
+out. That is one silent call, not a poll: nothing wakes, nothing is re-read. The Lead holds a
+wait of its own on any job it depends on, and when an agent says it is waiting, looks for the
+job's process before believing it.
+
 **A stateful driver takes one owner.** Two agents can share a CPU and both get valid results; two on
 one device produce readings whose owner cannot be determined afterwards.
 

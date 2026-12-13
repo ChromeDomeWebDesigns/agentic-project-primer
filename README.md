@@ -22,6 +22,7 @@ spine/            The method. Stack-agnostic, and complete on its own.
 profiles/         What the spine cannot know: the commands, the driver, the lanes, the traps.
   native-mobile/    React Native / Expo to iOS, Android and web from one source
   web/              a browser application with no native target
+  roblox/           a Roblox experience in Luau via Rojo, game rules in a pure core
 ```
 
 **The spine does not change between projects.** A profile adds; it never contradicts. If a profile

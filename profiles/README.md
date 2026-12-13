@@ -22,6 +22,7 @@ spine rule is wrong — fix it there.
 |---|---|
 | **[native-mobile](native-mobile/)** | React Native / Expo shipping to iOS, Android and web from one source |
 | **[web](web/)** | A browser application with no native target |
+| **[roblox](roblox/)** | A Roblox experience in Luau, synced by Rojo, with its game rules in a pure core tested outside Roblox |
 
 ## Using one
 

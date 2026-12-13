@@ -21,6 +21,8 @@ elif printf '%s\n' "$cmd" | grep -Eq "${sep}git$ws+${gitc}push($ws|\$)"; then
   mode=push
 elif printf '%s\n' "$cmd" | grep -Eq "${sep}glab$ws+mr$ws+create($ws|\$)"; then
   mode=push
+elif printf '%s\n' "$cmd" | grep -Eq "${sep}gh$ws+pr$ws+create($ws|\$)"; then
+  mode=push
 fi
 [ -n "$mode" ] || exit 0
 
@@ -43,7 +45,7 @@ repo=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
 diff=""
 case "$mode" in
   commit)
-    if printf '%s\n' "$cmd" | grep -Eq "${sep}git$ws+${gitc}commit$ws.*(^|$ws)(-[a-zA-Z]*a[a-zA-Z]*|--all)($ws|\$)"; then
+    if printf '%s\n' "$cmd" | grep -Eq "${sep}git$ws+${gitc}commit($ws+[^;&|]*)?$ws(-[a-zA-Z]*a[a-zA-Z]*|--all)($ws|\$)"; then
       diff=$(git -C "$repo" diff HEAD -U0 --no-color --no-ext-diff 2>/dev/null)
     else
       diff=$(git -C "$repo" diff --cached -U0 --no-color --no-ext-diff 2>/dev/null)
@@ -73,6 +75,8 @@ function allowed(l) {
   if (l ~ /^#[[:space:]]*(frozen_string_literal|encoding|typed|rubocop|noqa|type:|pylint|pragma|-\*-|shellcheck|fmt:|yard)/) return 1
   if (l ~ /^(\/\/|\/\*+)[[:space:]]*(eslint|@ts-|prettier|istanbul|@flow|global |biome-|c8 |webpackChunkName|@vitest|jest\.)/) return 1
   if (l ~ /^<!--[[:space:]]*(eslint|prettier)/) return 1
+  if (l ~ /^--!(strict|nonstrict|native|optimize)/) return 1
+  if (l ~ /^--[[:space:]]*(selene|stylua):/) return 1
   return 0
 }
 BEGIN { file=""; ln=0; inblock=0; closer=""; n=0; out="" }
@@ -81,7 +85,7 @@ BEGIN { file=""; ln=0; inblock=0; closer=""; n=0; out="" }
 /^@@/ { s=$0; sub(/^@@ -[0-9]+(,[0-9]+)? \+/, "", s); sub(/[ ,].*$/, "", s); ln=s+0; inblock=0; next }
 /^\+/ {
   line=substr($0,2); t=trim(line); hit=0
-  code = (file ~ /\.(rb|rake|gemspec|erb|haml|js|jsx|mjs|cjs|ts|tsx|vue|py|go|rs|java|kt|swift|c|h|cc|cpp|hpp|cs|php|sh|bash|zsh|css|scss|sass|less|graphql|gql|sql)$/ || file ~ /(^|\/)(Gemfile|Rakefile|Dockerfile)$/)
+  code = (file ~ /\.(rb|rake|gemspec|erb|haml|js|jsx|mjs|cjs|ts|tsx|vue|py|go|rs|java|kt|swift|c|h|cc|cpp|hpp|cs|php|sh|bash|zsh|css|scss|sass|less|graphql|gql|sql|lua|luau)$/ || file ~ /(^|\/)(Gemfile|Rakefile|Dockerfile)$/)
   skip = (file ~ /(^|\/)(fixtures|vendor|node_modules|tmp)\// || file ~ /\.min\.(js|css)$/ || file ~ /(^|\/)db\/(schema\.rb|structure\.sql)$/)
   if (!code || skip) { ln++; next }
   if (inblock) {
@@ -94,6 +98,11 @@ BEGIN { file=""; ln=0; inblock=0; closer=""; n=0; out="" }
   } else if (file ~ /\.erb$/) {
     if (t ~ /^<%#/) hit=1
     else if (t ~ /^<!--/) { hit=1; if (t !~ /-->/) { inblock=1; closer="-->" } }
+  } else if (file ~ /\.(lua|luau)$/) {
+    if (match(t, /^--\[=*\[/)) {
+      hit=1; eq=substr(t, 4, RLENGTH-4); closer="\\]" eq "\\]"
+      if (substr(t, RLENGTH+1) !~ closer) inblock=1
+    } else if (t ~ /^--/) hit=1
   } else if (file ~ /\.sql$/) {
     if (t ~ /^--/) hit=1
   } else {

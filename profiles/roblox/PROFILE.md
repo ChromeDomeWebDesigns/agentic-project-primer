@@ -14,7 +14,12 @@ not yet run). The first project's foundation iteration verifies the rest and rew
 
 ## Sources
 
-**Official channels only.** Roblox's own documentation (`create.roblox.com/docs`, including the Engine
+**The strict rule is for engineering — code, APIs, platform behaviour.** For market, game-design and
+player-behaviour evidence, community sources — DevForum design threads, developer postmortems,
+devlogs, analytics sites, game wikis — are real input: label each by its source type and weigh it,
+never discard it.
+
+**For engineering, official channels only.** Roblox's own documentation (`create.roblox.com/docs`, including the Engine
 API reference and Open Cloud), `luau.org`, the `Roblox` GitHub organization, and each tool's own
 repository and documentation. On the DevForum, only announcements by Roblox staff.
 

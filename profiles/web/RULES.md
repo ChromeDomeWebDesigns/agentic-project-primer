@@ -41,3 +41,14 @@ user can be walked through reliably. An app that cannot start has no surface lef
 **How to apply.** If the app stores anything locally that it cannot rebuild, **write the recovery path
 before you need it** and put it in `STATE.md` — including which obvious attempts do *not* work. Then
 make the app detect the unrecoverable state and offer the one action that does.
+
+## The host can change what it serves after the build
+
+Static hosts offer features that rewrite the deployed HTML at deploy time — a badge or feedback
+drawer, analytics, snippet injection, asset optimisation. An origin census over the source and the
+built artifact cannot see them, so a site that loads nothing from another origin in every test can
+serve a third-party script live. Turning the feature off changes nothing until the next deploy.
+
+**How to apply.** Turn every such feature off when the site is created and list them in the owner's
+setup steps. **After each deploy, fetch the live pages and run the same origin check against what was
+served**, not only against the artifact. After toggling a host setting, redeploy and check again.

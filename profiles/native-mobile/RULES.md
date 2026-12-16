@@ -113,3 +113,39 @@ lands in the diff as an added line, and the no-comments hook blocks a change tha
 **How to apply.** **Put the tag in the title** — `test('boots to ready @smoke', ...)` — and select it
 with `--grep @smoke`. The title changes on one line and the body does not move. Choose the subset by
 what it covers, not by which file it lives in.
+
+## A simulator can be driven without a driver install
+
+The simulator tooling installs, launches and screenshots but **cannot tap**, and the usual third-party
+tap tools need an install or an accessibility grant that a sandboxed agent may not get. A UI-test
+target can drive **any installed app** by its bundle identifier, with no grant at all.
+
+**How to apply.** Build a scratch project with a dummy host app and a UI-test target whose test opens
+the app under test by bundle identifier and executes commands from a file — tap by test id or label,
+tap a coordinate, swipe, type, dump the element tree, write a screenshot. Each step is one
+`xcodebuild test-without-building` of a few seconds. Two quirks: an element scrolled off-screen fails
+to tap rather than scrolling, and a system picker's cells are not hittable, so tap their coordinate.
+**Do not tell the owner the simulator cannot be driven** until this has been tried.
+
+## In-app purchase review happens in the sandbox
+
+The store's reviewers buy with sandbox accounts against the production build. A server that refuses
+every sandbox purchase in production — the obvious guard against test purchases granting real access —
+fails review on the purchase, with nothing red anywhere in the project.
+
+**How to apply.** Refuse sandbox purchases **per store**: the mobile store's sandbox still grants in
+production, and only a store whose sandbox the project controls (a web checkout's test mode) is
+refused. Pin both directions. **The first subscription must also be submitted together with an app
+version and its subscription group**, and the group needs a localization of its own; the console says
+so only when submission fails.
+
+## Store screenshots need data, and the data has owners
+
+Screenshots need a populated app. **Invented records** break a project that forbids sample data,
+**product photography** belongs to its manufacturers, and **the owner's real data** carries names,
+places and serial numbers.
+
+**How to apply.** Decide the source with the owner before capture. If it is their real data, import a
+copy into a simulator, make the visible records less specific there, replace only the images that are
+actually visible, and **erase the simulator afterwards** — it holds their data.
+

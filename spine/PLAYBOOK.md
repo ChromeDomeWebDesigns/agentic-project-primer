@@ -138,6 +138,11 @@ itself go in `human-followups/<round>/` for whoever wants the detail — not in 
 **And every owner directive the iteration recorded, quoted verbatim, for them to confirm.** It is the
 only claim in the whole method that no reviewer can check.
 
+**Every check only the owner can run gets a line in `STATE.md` the moment it is handed to them** — a
+live purchase, a console setting, a real device, a real inbox — and the line is deleted on their
+confirmation. A step handed over in conversation leaves no artifact, so at close-out the lead cannot
+tell a check that passed from one that was never run, and the criterion it stands for reads as done.
+
 Then **stop**. The next move is theirs. "Nothing, ship it" is a complete answer; an empty handback
 advances the loop, a skipped one does not.
 

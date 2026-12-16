@@ -126,7 +126,7 @@ project file the gate builds.
 
 ## `lune setup` rewrites `.luaurc` in the working directory
 
-`lune setup` rewrites `.luaurc` in the current directory with its `lune` alias and two-space
+Where the install runs `lune setup`, it rewrites `.luaurc` in the current directory with its `lune` alias and two-space
 indentation. A committed `.luaurc` in any other format is a dirty tree after every install.
 
 **How to apply.** Commit `.luaurc` in the exact form `lune setup` writes, and keep a clean-tree check

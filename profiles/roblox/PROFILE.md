@@ -36,12 +36,12 @@ claim enters a spec, a rule or the code only once an official page confirms it, 
 ## The gate
 
 ```sh
-rokit install
-rojo sourcemap default.project.json --include-non-scripts -o sourcemap.json
-luau-lsp analyze --sourcemap sourcemap.json <roblox definitions> src
-lune run test
-selene src && stylua --check src
-jq empty default.project.json && rojo build default.project.json -o <scratch>/game.rbxl
+~/.rokit/bin/rokit install
+~/.rokit/bin/rojo sourcemap default.project.json --include-non-scripts -o sourcemap.json
+~/.rokit/bin/luau-lsp analyze --sourcemap sourcemap.json <roblox definitions> src
+~/.rokit/bin/lune run test
+~/.rokit/bin/selene src && ~/.rokit/bin/stylua --check src
+jq empty default.project.json && ~/.rokit/bin/rojo build default.project.json -o <scratch>/game.rbxl
 ```
 
 | Stage | Command | Status |
@@ -50,7 +50,7 @@ jq empty default.project.json && rojo build default.project.json -o <scratch>/ga
 | **Typecheck** | `luau-lsp analyze` against a Rojo sourcemap and the Roblox definitions; `--!strict` on every first-party file | UNVERIFIED — the README names `luau-lsp analyze` and defers flags to `--help`. Reds on a non-zero exit **or** an `[ERROR]` line (`RULES.md`) |
 | **Test** | `lune run` on the pure core, through a runner that prints its arm counts | UNVERIFIED — the runner is chosen on the foundation iteration |
 | **Lint** | `selene src` (selene **0.28.0 or later**) and `stylua --check src`, from the repo root | stylua 0.20.0 verified red on an unformatted file; selene UNVERIFIED on a current version |
-| **Build** | `jq empty` on the project file, then `rojo build` to a scratch path, never the repo | rojo 7.4.4 verified, including a red on a malformed project file; later rojo accepts some malformed files (`RULES.md`) |
+| **Build** | `jq empty` on the project file, then `rojo build` to a scratch path, never the repo | rojo 7.4.4 verified red on a malformed project file. rojo 7.7.1 alone accepts a file missing a comma, and the `jq empty` step reds it (verified) |
 | **Core boundary** | a sweep of the core folder for Roblox globals (below) | verified with BSD grep 2.6.0 and ugrep 7.8.4, including a red on a planted `game:GetService` |
 
 **Rokit, not Aftman.** Aftman's repository is archived and its README says it is no longer

@@ -91,3 +91,27 @@ recorded that way outlives its own correction unless the **reason** is corrected
 
 **No device for one platform is not the same decision as not building for it.** Build against the
 emulator; release when a device exists. Say which.
+
+## Distribution — from a release build to the store
+
+**Decide these before the first real user installs, because each is expensive or impossible to
+change afterwards.** Each one goes in `app.json` and is asserted by `npm run build`, like any native
+setting (`RULES.md`, *Native projects are generated*).
+
+| Decision | Why it cannot wait |
+|---|---|
+| **The bundle identifier** | A changed identifier is a different app with its own sandbox. Nothing installed under the old one can be read by the new one; users move only through an export the app already ships. |
+| **Which devices** (`ios.supportsTablet`) | Declaring tablet support makes the store demand tablet screenshots and review on a tablet layout. Pin the value the store listing assumes, exactly, not "falsy". |
+| **The version and build number** | The marketing version and the build number are read from `app.json` into the generated plist. Every upload needs a build number higher than the last one uploaded; the store refuses a repeat after the archive has already been built. |
+| **Export compliance** (`ITSAppUsesNonExemptEncryption`) | An app that bundles its own cryptography answers this on every upload unless the plist states it. The honest answer can depend on which countries the app is sold in — decide availability first, then set the key. |
+| **The privacy manifest and the store's privacy answers** | Generate the manifest from config and keep the store's answers consistent with it and with every SDK's own manifest. A reviewer compares them. |
+
+**The store asks for what the build cannot carry.** A support URL that resolves, a privacy policy URL,
+a review account when the app has sign-in, age-rating answers, and screenshots at the exact pixel sizes
+of each required device class — a larger class's images are refused by a smaller class's slot, not
+scaled. Put each in a checklist the owner can follow field by field, and record what the console
+actually asked for, because it is not what the documentation lists.
+
+**Record the platform SDK floor at every upload.** The store raises the minimum SDK on a fixed
+schedule and warns at upload. An update shipped after the deadline cannot be built with the toolchain
+that built the release, and the warning is shown once.

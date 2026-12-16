@@ -92,3 +92,42 @@ stage that fails to start is told apart from one that found nothing.
 
 **Source:** github.com/Kampfkarren/selene/blob/main/CHANGELOG.md (0.28.0, "Adds `lua_versions` to
 standard library definitions").
+
+## Two toolchain managers on one PATH, and a Rokit link that blames Aftman
+
+A machine that once used Aftman keeps `~/.aftman/bin`, and an interactive shell can list it before
+`~/.rokit/bin`. A bare `rojo`, `selene` or `stylua` then runs Aftman's older copy, not the pinned one —
+and an old selene cannot lint at all (above). Separately, each Rokit tool is a link that resolves its
+version from the nearest `rokit.toml`; run from a directory with no manifest above it, such as a
+scratch directory, it fails with an error naming **Aftman** and `aftman.toml`. It reads like a broken
+Aftman, not a missing manifest. Verified on macOS with zsh.
+
+**How to apply.** By hand, always type `~/.rokit/bin/<tool>`; the gate calls every tool by that
+absolute path and records each version it ran. `zsh -i -c 'command -v rojo selene stylua lune'` shows
+which copy each bare name runs. Run every tool from the repo root and point it at scratch paths by
+argument.
+
+## luau-lsp analyze exits 0 when it could not load its inputs
+
+`luau-lsp analyze` prints `[ERROR] Failed to load <sourcemap>` or `[ERROR] Failed to read definitions
+file`, then typechecks without them and exits 0. A stage that reads only the exit code is green on a
+typecheck that never saw the Roblox types or the instance tree.
+
+**How to apply.** The typecheck stage reds on a non-zero exit **or** any line beginning `[ERROR]` in
+that command's own output. Drive it red with a missing definitions file.
+
+## Later rojo accepts a project file that is not JSON
+
+rojo 7.7 parses `default.project.json` as lenient JSONC: a missing comma between two members builds
+green. Every other consumer of the file rejects it.
+
+**How to apply.** The build stage runs `jq empty <project file>` before `rojo build`, for every
+project file the gate builds.
+
+## `lune setup` rewrites `.luaurc` in the working directory
+
+Where the install runs `lune setup`, it rewrites `.luaurc` in the current directory with its `lune` alias and two-space
+indentation. A committed `.luaurc` in any other format is a dirty tree after every install.
+
+**How to apply.** Commit `.luaurc` in the exact form `lune setup` writes, and keep a clean-tree check
+after the gate's run so a drift reds.

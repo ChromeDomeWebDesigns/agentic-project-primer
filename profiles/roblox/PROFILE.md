@@ -41,16 +41,16 @@ rojo sourcemap default.project.json --include-non-scripts -o sourcemap.json
 luau-lsp analyze --sourcemap sourcemap.json <roblox definitions> src
 lune run test
 selene src && stylua --check src
-rojo build default.project.json -o <scratch>/game.rbxl
+jq empty default.project.json && rojo build default.project.json -o <scratch>/game.rbxl
 ```
 
 | Stage | Command | Status |
 |---|---|---|
 | **Install** | `rokit install` — every tool the gate runs, pinned in `rokit.toml` | UNVERIFIED |
-| **Typecheck** | `luau-lsp analyze` against a Rojo sourcemap and the Roblox definitions; `--!strict` on every first-party file | UNVERIFIED — the README names `luau-lsp analyze` and defers flags to `--help` |
+| **Typecheck** | `luau-lsp analyze` against a Rojo sourcemap and the Roblox definitions; `--!strict` on every first-party file | UNVERIFIED — the README names `luau-lsp analyze` and defers flags to `--help`. Reds on a non-zero exit **or** an `[ERROR]` line (`RULES.md`) |
 | **Test** | `lune run` on the pure core, through a runner that prints its arm counts | UNVERIFIED — the runner is chosen on the foundation iteration |
 | **Lint** | `selene src` (selene **0.28.0 or later**) and `stylua --check src`, from the repo root | stylua 0.20.0 verified red on an unformatted file; selene UNVERIFIED on a current version |
-| **Build** | `rojo build` to a scratch path, never the repo | rojo 7.4.4 verified, including a red on a malformed project file |
+| **Build** | `jq empty` on the project file, then `rojo build` to a scratch path, never the repo | rojo 7.4.4 verified, including a red on a malformed project file; later rojo accepts some malformed files (`RULES.md`) |
 | **Core boundary** | a sweep of the core folder for Roblox globals (below) | verified with BSD grep 2.6.0 and ugrep 7.8.4, including a red on a planted `game:GetService` |
 
 **Rokit, not Aftman.** Aftman's repository is archived and its README says it is no longer
@@ -101,6 +101,21 @@ best.
 Lune and Roblox resolve one require style the same way is UNVERIFIED; settle it from each runtime's
 official documentation, then add `script` to the sweep if the answer lets the core avoid it.
 
+## An incremental's economy starts from the engine
+
+**An incremental game's economy starts from the incremental-sandbox engine**
+(`git@github.com-cdwd:ChromeDomeWebDesigns/incremental-sandbox.git`): a pure Luau core that plays an
+economy described as data forward under Lune, and reports its pacing. Read the guide in the engine
+repo's handoff folder before kickoff.
+
+- **Pin it as a git submodule at a tag**, `v1.0.0` or later. A submodule clone is empty until
+  `git submodule update --init`, and the pin moves only when the game repo commits the new SHA.
+- **The game runs the engine's code and never copies it.** Rojo maps the submodule's core into the
+  place, and the game's own economy is a data file in the game repo. A copied module drifts from the
+  one the engine's gate tests, and nothing goes red when it does.
+- **An engine fix is made upstream**, in the engine repo under its own gate, then tagged and
+  re-pinned here. A patch made inside the submodule is lost on the next update.
+
 ## Fully managed place
 
 **Everything the code depends on is defined in the repository and built by `rojo build`.**
@@ -119,13 +134,28 @@ official documentation, then add `script` to the sweep if the answer lets the co
 
 | Surface | Driven by | Reports |
 |---|---|---|
-| **Studio playtest** | Roblox Studio's built-in MCP server, enabled from Assistant's menu: Manage MCP Servers → Enable Studio as MCP server. Its tools include `execute_luau`, `start_stop_play`, `get_studio_state`, `get_console_output` and `screen_capture` | Per-criterion pass/fail plus the console. UNVERIFIED on this machine |
+| **Studio playtest** | Roblox Studio's built-in MCP server, enabled from Assistant's menu: Manage MCP Servers → Enable Studio as MCP server. Its tools include `execute_luau`, `start_stop_play`, `get_studio_state`, `get_console_output` and `screen_capture` | Per-criterion pass/fail plus the console and a `screen_capture`. Verified on macOS, by the steps below |
 | **Engine checks without Studio** | Open Cloud Luau Execution against a dedicated **test place**, from the pre-launch iteration on | green / red / NOT-RUN with arm counts. UNVERIFIED |
 | **The deploy** | A real client on the published place, exercising data save and load, and a purchase in a test place | Its own result, never folded into the gate |
 
 **Integration is the sole owner of Studio and of the MCP session.** Every MCP tool call names a
 Studio instance; two agents in one Studio produce readings whose owner cannot be determined.
 **Source:** create.roblox.com/docs/studio/mcp.
+
+**Driving Studio** (verified on macOS):
+
+- **The MCP tools appear only while Studio runs with a place open.** Before then the client sees no
+  Studio tools, which reads like a server that is not enabled. Build the place into the scratch
+  directory, launch Studio on it (`open -a RobloxStudio <file>`), then `list_roblox_studios` and
+  `open_place` with that file.
+- **Drive a scratch build only**, never a place someone else works in, and never publish.
+  `execute_luau` and `save_place` write into whatever place is open; a scratch build is rebuilt from
+  git, and anyone's working copy is not.
+- **`close_place` waits on Studio's save prompt**, which no MCP tool answers, so the call hangs.
+  `save_place` the scratch copy first, then close.
+- **No MCP tool quits Studio**, and an idle Studio keeps its memory and CPU, which contends with every
+  lane. After `close_place`, run `osascript -e 'quit app "RobloxStudio"'`, confirm with
+  `pgrep -l RobloxStudio`, then delete the scratch place by name.
 
 **The playtest place reads the test data store, never production.** Roblox's data-store guide says not
 to enable Studio access to API services on a live experience, and to use a separate test version

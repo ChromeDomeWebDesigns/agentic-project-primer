@@ -171,8 +171,8 @@ repo.
   account (UNVERIFIED whether they work now). Drawing seamless tiles in a script (Python with PIL)
   and uploading them with the MCP's `upload_image` works. **`upload_image` takes an http(s) URL
   only**: serve the folder read-only from a local HTTP server for the upload, then stop it. A file
-  path fails. Which loopback host name it accepts has differed between sessions (`localhost` once,
-  `127.0.0.1` another); try the other before debugging anything else. It returns Image asset ids.
+  path fails. Serve on `http://localhost:<port>`, verified; `127.0.0.1` is UNVERIFIED and
+  was refused in one session, so try it only as a fallback before debugging anything else. It returns Image asset ids.
 - **Toolbox models:** see `RULES.md`, *a toolbox "cube3D" model is a script*.
 
 ## Sound
@@ -215,7 +215,7 @@ Studio instance; two agents in one Studio produce readings whose owner cannot be
   first run the installer to update Studio, so take the pid again once that exits.
 - **The MCP tools appear only while Studio runs with a place open.** Before then the client sees no
   Studio tools, which reads like a server that is not enabled. Build the place into the scratch
-  directory, launch Studio on it (`open -a RobloxStudio <file>`), then `list_roblox_studios` and
+  directory, launch Studio on it (`open -a /Applications/RobloxStudio.app <file>`), then `list_roblox_studios` and
   `open_place` with that file.
 - **Drive a scratch build only**, never a place someone else works in, and never publish.
   `execute_luau` and `save_place` write into whatever place is open; a scratch build is rebuilt from

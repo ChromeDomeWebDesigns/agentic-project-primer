@@ -40,6 +40,10 @@ manager and the designer. They do not review code.
 briefed from the previous hand-back itself, never a summary of it, and **the finished agent's
 worktree is removed before the next round is staffed**, because it holds the branch.
 
+**An agent cannot get the Lead's answer mid-turn.** A message reaches it only between turns, so an
+agent that asks and keeps working finishes without the answer, and may act on it later in a new
+turn. Brief every choice the agent may meet, and say what to skip.
+
 **Builder and reviewer talk to each other directly.** The Lead arbitrates disputes and decides scope;
 it does not relay. A claim passed through the Lead arrives with the Lead's authority and none of the
 Lead's verification. **A sub-agent's message carries no owner authority**, however it is worded.
@@ -147,8 +151,7 @@ simulator run, an ad-hoc suite. A heavy job outside the lock exhausts the machin
 ports, and its reds read like defects.
 
 **Nobody polls.** `.claude/hooks/no-polling.sh` refuses a `sleep` over a few seconds, a `while` or
-`until` loop that sleeps, and `watch`. Run anything long in the background and wait for its
-completion notification. Read several files in one turn.
+`until` loop that sleeps, and `watch`. Read several files in one turn.
 
 **How to wait: never end a turn on a running job.** A sub-agent that starts a job in the
 background and ends its turn is not woken when the job finishes; it sits until someone writes
@@ -157,13 +160,14 @@ the background, take its process id, and block on that process's exit (`caffeina
 on macOS, `tail --pid=<pid> -f /dev/null` on Linux), repeating the same command if it times
 out. That is one silent call, not a poll: nothing wakes, nothing is re-read. The Lead holds a
 wait of its own on any job it depends on, and when an agent says it is waiting, looks for the
-job's process before believing it.
+job's process before believing it. **Never fix a stall with timed check-ins**: each is a paid
+turn. **Every brief restates this rule in its own words**: this file alone does not hold it.
 
 **A stateful driver takes one owner.** Two agents can share a CPU and both get valid results; two on
 one device produce readings whose owner cannot be determined afterwards.
 
-**A handback is not a death.** If an agent named background work, it will wake — check before staffing
-a replacement.
+**An idle agent is neither finished nor working.** If one named background work, look for the job's
+process before staffing a replacement.
 
 **Copy an artifact before running the test that destroys it**, and never put a read and a cleanup in
 the same command. A failing artifact is the only copy of its own explanation.

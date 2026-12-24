@@ -62,8 +62,10 @@ report what ran and what is left; the Lead stages the next one.
 - **Every build, device run and suite goes through the lane wrapper** `project/PROFILE.md` names. A
   heavy job outside the lock exhausts the machine and collides on ports, and its reds read like
   defects.
-- **Never poll.** Run anything long in the background and wait for its completion notification. No
-  `sleep`, no `while`/`until` loop that sleeps, no `watch` — a hook refuses them.
+- **Never poll, and never end a turn on a running job.** Run anything long in the foreground with the
+  longest timeout the tool allows, or in the background with one blocking wait on its process id in
+  the same turn: a background job's notice does not reliably wake you. No `sleep`, no `while`/`until`
+  loop that sleeps, no `watch` — a hook refuses them.
 
 ## Report back
 

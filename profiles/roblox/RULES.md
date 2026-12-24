@@ -2,9 +2,11 @@
 
 **Rule, mechanism, how to apply.** Every one of these fails silently or reports a convincing wrong
 answer. Each platform claim is confirmed on an official page, cited under **Source**; where the
-mechanism is general engineering rather than platform behaviour, the entry says so.
+mechanism is general engineering rather than platform behaviour, the entry says so; where it is
+Studio behaviour seen while driving it and not documented, the entry says **Observed**, and a Studio
+update can change it.
 
-**Young, and honest about it.** Platform rules the official docs already state plainly
+**Thin, and honest about it.** Platform rules the official docs already state plainly
 are not traps until they cost an hour; they live in `PROFILE.md`'s pre-launch checklist.
 
 ---
@@ -131,3 +133,80 @@ indentation. A committed `.luaurc` in any other format is a dirty tree after eve
 
 **How to apply.** Commit `.luaurc` in the exact form `lune setup` writes, and keep a clean-tree check
 after the gate's run so a drift reds.
+
+## `TextWrapped = false` turns `TextScaled` off
+
+Setting `TextWrapped = false` on a text object turns its `TextScaled` off, and the text falls back to
+its `TextSize` — tiny on a large label. Set the other way round, `TextScaled` forces `TextWrapped`
+back on. A source pin asserting `TextScaled = true` stays green over a screen of unreadable text,
+because it reads the value the code wrote, not the one the engine kept. **Observed** in Studio.
+
+**How to apply.** Never write `TextWrapped = false` on a scaled label, and pin its absence. Confirm
+scaling in Play by reading `TextScaled` and `TextBounds` back from the running client.
+
+## `screen_capture` leaves out billboards and can return a stale frame
+
+The Studio MCP's `screen_capture` draws ScreenGuis and SurfaceGuis but not BillboardGuis — floating
+labels, gain pops, ProximityPrompt billboards — so a look that depends on them reads as missing, or
+as fine when it is broken. Its first frame after a camera move can predate the move. **Observed.**
+
+**How to apply.** Judge a look from a screenshot of the real Studio window (a computer-use window
+capture) and from live property reads in Play, and re-capture before calling a bug.
+
+## A Studio capture snaps the camera back
+
+`execute_luau` and `screen_capture` both reset `Camera.CameraType` to `Custom` when they return, so a
+camera placed in one call is gone by the next. A place's lighting can also render dark for seconds
+after a camera jump. **Observed.**
+
+**How to apply.** Per view, in one `execute_luau` call, set `CameraType` to `Scriptable` and the
+camera's CFrame, then wait a few seconds; then call `screen_capture` with its own camera position and
+look-at point.
+
+## Input sent through the MCP is not a player's input
+
+`user_mouse_input` measures y from below Studio's top inset, not from the top of the window, so a
+click aimed at a computed screen point lands short. Device Simulator taps do not arrive through it at
+all, so a touch-only control cannot be driven. A ProximityPrompt is pressed for real by
+`user_keyboard_input` of its key while in range, not by calling the trigger. **Observed.**
+
+**How to apply.** Project a world target with `Camera:WorldToScreenPoint` and click there. A
+touch-only path is a check only a person can run: hand it over with a line in `STATE.md`
+(`spine/PLAYBOOK.md`, *6 — Handback*).
+
+## A toolbox "cube3D" model is a script
+
+The toolbox's stylized cube3D models are scripted procedural models: their parts are built by a script
+at run time. Stripped of scripts, as a fully managed place requires, they render as red frames.
+**Observed.**
+
+**How to apply.** Skip them. Generate the mesh instead (`PROFILE.md`, *Making assets*).
+
+## A weak-keyed table drops Instance keys
+
+A table with `__mode = "k"` keyed by Instances lost its entries in Studio while the Instances still
+existed, so whatever the table tracked silently stopped. **Observed.**
+
+**How to apply.** Key Instances in a strong table and clear each entry on `Destroying` or
+`DescendantRemoving`.
+
+## The project file's `Technology` decides the lighting style
+
+`Lighting.Technology` cannot be set from a script, and server code setting `LightingStyle` is refused
+for lacking a capability. On load, Studio rewrites `LightingStyle` and `PrioritizeLightingQuality`
+from the project file's `Technology`, whatever the file says for them; a lone `LightingStyle` is
+ignored. Deleting the block reds nothing and loads Studio's default look. **Observed;** the
+`Lighting` reference marks `Technology` deprecated and Studio-only.
+
+**How to apply.** Set the look in the project file as `Technology` plus the two values it loads as,
+then read both back in a playtest.
+
+## A SurfaceGui's `Face` is the part's face, not the viewer's
+
+A SurfaceGui draws on the face of its part that `Face` names. On a panel built facing the player,
+that is often `Back`, and the board renders on the side nobody sees. Nothing errors.
+
+**How to apply.** Compute each board's face where the layout is computed, carry it as data, and pin
+that it points at where the player stands.
+
+**Source:** create.roblox.com/docs/reference/engine/classes/SurfaceGui.

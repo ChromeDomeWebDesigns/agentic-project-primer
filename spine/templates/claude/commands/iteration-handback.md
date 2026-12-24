@@ -12,6 +12,9 @@ owner has reviewed. Do not open the next iteration, and do not run `/iteration-c
 - All planned PRs merged, **gates green LOCALLY on a clean checkout — there is no CI.** Report the
   command and the pushed SHA; state e2e as green / red / NOT-RUN.
 - Integration has driven the real build end to end.
+- **The Lead has played every changed surface itself** and captured each view. Reviewers drive
+  controls on code; a surface that reads wrong passes all of them, and the owner should not be the
+  first to see it.
 - Nothing half-wired that would waste the owner's review time.
 
 If something is incomplete, say so up front rather than handing over a build that will generate
@@ -43,20 +46,20 @@ they ask.**
 - **What was deliberately left out**, and why.
 - **Anything you are not confident about**, in a sentence each. Honesty here is the whole point of
   the gate.
-- **Every owner directive this iteration recorded, quoted verbatim, for him to confirm.** List each
+- **Every owner directive this iteration recorded, quoted verbatim, for them to confirm.** List each
   quote with what was built on it. **This is the only claim in the method that no reviewer can check** —
   every other Lead claim resolves to a symbol or a command, and a quoted directive resolves to nothing.
-  The owner is the only instrument that can read this gauge, and it costs him one pass down a short
+  The owner is the only instrument that can read this gauge, and it costs them one pass down a short
   list.
 
 ## 4. Ask for the follow-ups
 
-Tell the owner he can write a change-list at `human-followups/<round>/<topic>.md` in whatever form
-suits him. Where his list disagrees with a spec, **his list wins**.
+Tell the owner they can write a change-list at `human-followups/<round>/<topic>.md` in whatever form
+suits them. Where their list disagrees with a spec, **their list wins**.
 
 "Nothing, ship it" is a complete answer. **An empty handback advances the loop; a skipped one does
 not.**
 
 ## 5. Then wait
 
-Stop here. The next move is the owner's. When he comes back, run `/iteration-close`.
+Stop here. The next move is the owner's. When they come back, run `/iteration-close`.

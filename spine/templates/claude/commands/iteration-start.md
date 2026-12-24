@@ -34,7 +34,7 @@ REQUEST-CHANGES.
 - A ruling that binds beyond this iteration goes in `MANDATE.md` or `ROADMAP.md`. There is no decision
   log and none should be started.
 
-**Write the acceptance criteria after the owner's ruling, not from his words alone** — criteria drafted
+**Write the acceptance criteria after the owner's ruling, not from their words alone** — criteria drafted
 from a paraphrase invent sites and misattribute the ask.
 
 ## 3. Staff it
@@ -54,7 +54,14 @@ from a paraphrase invent sites and misattribute the ask.
   command, a fixture row.
 - Staff no role the work does not need.
 
-**A handback is not a death.** If an agent named background work, check before staffing a replacement.
+**Every brief restates the foreground rule:** a long job runs in the foreground, or in the background
+with one blocking wait on its process id in the same turn — never a turn ended on a running job.
+**Every brief decides each choice the agent may meet**, because a message reaches it only between
+turns. **And it tells the builder to stop and report before adding any rule a user can run into** —
+a lock, a limit, a cooldown — which is the owner's decision.
+
+**An idle agent is neither finished nor working.** If one named background work, look for the job's
+process before staffing a replacement: a live one gets one blocking wait, a missing one a message.
 
 ## 4. Verify, review, merge
 

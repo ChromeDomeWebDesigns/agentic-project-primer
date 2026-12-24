@@ -33,7 +33,8 @@ something an agent could waste an hour rediscovering.>
   `Bash` and denies a commit or push that adds a comment line. The exceptions and the
   `ALLOW_CODE_COMMENTS=1` override are in `TEAM.md`.
 - **Polling is blocked by a hook.** `.claude/hooks/no-polling.sh` refuses a long `sleep`, a sleeping
-  `while`/`until` loop and `watch`. Wait on background-command notifications.
+  `while`/`until` loop and `watch`. Long jobs run in the foreground, or with one blocking wait on
+  their process id.
 - **Gate records live in `<record directory outside the repo>`**, and every heavy job takes the lock
   through `<lane wrapper>`.
 - **Counts are a command, never a figure here.** \<Name the command that prints the test totals.>

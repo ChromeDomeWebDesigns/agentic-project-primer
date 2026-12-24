@@ -27,7 +27,7 @@ profiles/              What the spine cannot know: commands, driver, lanes, trap
   README.md              the contract a profile satisfies, and how to write one
   native-mobile/         PROFILE.md + RULES.md (thick — extracted from a shipped project)
   web/                   PROFILE.md + RULES.md (thin, and says so)
-  roblox/                PROFILE.md + RULES.md (young; marks every unverified command)
+  roblox/                PROFILE.md + RULES.md (thin; one project deep, marks every unverified claim)
 bootstrap.sh           Installs spine + optional profile. Idempotent and non-destructive.
 START_HERE.md          Copy-paste prompts for every phase.
 ```

@@ -130,14 +130,19 @@ A long-lived agent accumulates context across rounds until quality degrades and 
 its own stale conclusions rather than re-reading — and it re-sends that context on every turn, so a
 wait inside it is paid for. And agents named by role-plus-counter collide across iterations, because
 **a suffix that is also a counter is not an identifier** — the collision lands on a name that is a
-live assignment somewhere else.
+live assignment somewhere else. And an agent that ends its turn on a job it started in the background
+is not reliably woken when the job ends: it sits idle with no verdict, still holding any lock the job
+took, and nothing goes red.
 
 **How to apply.** One agent per round, stopped when it reports; the next round goes to a **fresh**
 agent against the committed artifacts, briefed from `project/` and the previous hand-back itself,
 never from a transcript or a summary. **Retire the finished agent's worktree first**: it holds the
 branch, and git refuses the branch to the next agent. Name agents **iteration-prefixed** —
-`it7-builder-pr3`, `it7-reviewer-pr3-r2`, `it7-int`. **An idle agent is not a finished agent:** if
-one named background work, it will wake, so check before staffing a replacement.
+`it7-builder-pr3`, `it7-reviewer-pr3-r2`, `it7-int`. **A long job runs in the foreground**, or in the
+background with one blocking wait on its process id in the same turn, and every brief says so.
+**An idle agent is neither finished nor working:** if it named background work, look for the job's
+process before staffing a replacement — a live one gets one blocking wait from the lead, a missing
+one means the agent is stalled and gets a message. Never a timed check-in: each is a paid turn.
 
 ## 10. Concurrent writers get isolated worktrees, and a device gets one owner
 

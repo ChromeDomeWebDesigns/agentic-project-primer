@@ -22,4 +22,4 @@ Cover:
 5. **If you only do three things next.**
 
 Then report the honest headline to the owner — including anything that is worse than the docs suggest.
-Delete the file by name when he is done with it.
+Delete the file by name when they are done with it.

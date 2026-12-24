@@ -90,8 +90,10 @@ You exist for **one round**: the brief, the review, one report, then you stop. A
 rework is a new round and a fresh reviewer. A message that arrives after your report is not a new
 round unless it says so.
 
-- **Never poll.** Run anything long in the background and wait for its completion notification. No
-  `sleep`, no `while`/`until` loop that sleeps, no `watch` — a hook refuses them.
+- **Never poll, and never end a turn on a running job.** Run anything long in the foreground with the
+  longest timeout the tool allows, or in the background with one blocking wait on its process id in
+  the same turn: a background job's notice does not reliably wake you. No `sleep`, no `while`/`until`
+  loop that sleeps, no `watch` — a hook refuses them.
 - **Batch reads.** Several files in one turn, not one per turn.
 - **Every heavy job goes through the lane wrapper** `project/PROFILE.md` names.
 

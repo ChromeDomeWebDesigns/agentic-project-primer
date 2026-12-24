@@ -7,7 +7,7 @@ cmd=$(printf '%s' "$input" | jq -r '.tool_input.command // empty' 2>/dev/null)
 [ -n "$cmd" ] || exit 0
 
 refuse() {
-  printf 'no-polling: %s\nWaiting is not work. Run the long command with run_in_background and wait for its completion notification; never sleep or loop to learn "not yet". See project/TEAM.md, Lanes and resources.\n' "$1" >&2
+  printf 'no-polling: %s\nWaiting is not work. Run the long command in the foreground, or in the background with one blocking wait on its process id; never sleep or loop to learn "not yet". See project/TEAM.md, Lanes and resources.\n' "$1" >&2
   exit 2
 }
 

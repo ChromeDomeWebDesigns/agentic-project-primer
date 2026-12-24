@@ -21,12 +21,12 @@ forgotten one.
 | **Next iteration** | `project/specs/iteration-<N+1>-spec.md` |
 | **Carve out** | **Its own iteration.** Never blow the guardrail |
 | **Carry-forward** | `STATE.md`'s open work, with enough detail to act on cold |
-| **Won't do** | Say so plainly with the reason, to his face, and in `ROADMAP.md`'s not-gaps list |
+| **Won't do** | Say so plainly with the reason, to their face, and in `ROADMAP.md`'s not-gaps list |
 
-Report the triage back. He gets to disagree with your classification, and his reclassification wins.
+Report the triage back. They get to disagree with your classification, and their reclassification wins.
 
 **A ruling covers what it says, not what sits beside it.** Check the ruling's own words both ways
-before adding to or removing from his decision list.
+before adding to or removing from their decision list.
 
 If there were no follow-ups, say so explicitly and continue.
 
@@ -38,7 +38,7 @@ If there were no follow-ups, say so explicitly and continue.
       NOT-RUN
 - [ ] Integration drove the real build end to end
 - [ ] New behavior has pins **proven** red by reverting the behavior, not assumed
-- [ ] The owner has reviewed it, and his follow-ups are triaged and placed
+- [ ] The owner has reviewed it, and their follow-ups are triaged and placed
 
 If any box is unchecked, say so plainly rather than closing anyway.
 

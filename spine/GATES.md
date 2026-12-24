@@ -183,6 +183,10 @@ A green is a statement about **one tree**, and a merged tree is a third tree. Wh
 on current `main`, a fast-forward makes the gated tree and the merged tree identical and nothing more
 is owed. Where it is not, take the merge commit and gate the result.
 
+- **A merge without a conflict is a textual verdict, not a tested one.** Git compares lines; two
+  branches that each change a different side of one contract merge cleanly and break together. With
+  builders in parallel, **re-gate main after every merge of overlapping work**, before the next merge
+  lands on top of it.
 - **Verify a base with `git merge-base --is-ancestor`**, not with a subject line — two commits can
   carry identical trees on different chains.
 - **Check the remote before rebuilding.** A correct base does not mean the work is unbuilt; one
@@ -202,3 +206,15 @@ to, which reads as a product bug.
 released build on a real client — **and exercising every live service it uses**: sign in, a write,
 an upload and a download, each read back. Report it as its own result, green / red / NOT-RUN, beside
 the gate and never folded into it.
+
+**No pin on the source sees the screen.** A test that asserts the value the code writes passes
+whether or not the platform renders it: a runtime can override one property when another is set, a
+layout can clip what the source sized correctly, and the pin stays green over a screen that is
+wrong. **Integration reads the rendered result** — the property as the running artifact reports it,
+and a capture of what the user actually sees — and the pin is written against that reading where the
+platform lets a test reach it.
+
+**A driver's capture is evidence about the driver.** A capture tool can leave out layers the user
+sees and can return a frame from before the last change. Before calling a look correct or broken,
+confirm it from a second source — a capture of the real window, or the live property read back from
+the running artifact.

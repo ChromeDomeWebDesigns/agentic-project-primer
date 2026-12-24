@@ -102,6 +102,17 @@ Where the iteration adds a surface, the owner approves an **artifact** first and
 it; where it adds none, there is no artifact and the spec says so. Do not invent one to satisfy a
 step.
 
+**Where the direction is open, the artifact is a pick among options.** Build the candidates side by
+side in a throwaway sandbox — never in the product — and let the owner choose in one sitting. The
+sandbox does not merge; only the picked options become PRs, each reviewed as any other.
+
+**Porting an approved look, the spec lists what made it work.** The sandbox version that won had
+properties — varied scale, a hero piece, open space, the placement that framed the content — and a
+port can keep every element while losing all of them. A criterion that the elements *exist* is
+satisfied by that port (`GATES.md`, *Proving a pin*). So name each property that made the approved
+version read as it did, as its own checkable criterion, and pin the properties rather than the
+presence.
+
 ### 2 — Build, in parallel
 
 One builder per PR, own worktree, real install. **One coherent change per PR**, and the change lands
@@ -112,6 +123,12 @@ names which builder each PR gets (`ROLES.md`, *Model by role*).
 
 Integration drives the real artifact and reports criterion by criterion: what it ran, what it saw,
 pass or fail. "Looks good" is not a report.
+
+**When builders cannot see the surface.** A builder with no way to drive the artifact can change
+how a surface looks but cannot judge it. Run the loop around that: the builder pushes; the lead
+builds that head, plays it and captures every view; the lead writes notes against the captures; a
+fresh builder round applies them. Each pass is a round, and the captures are the evidence the next
+brief cites.
 
 ### 4 — Review
 
@@ -126,7 +143,8 @@ record there is full tier. Rounds before it run the fast tier (`GATES.md`, *Two 
 ### 6 — Handback
 
 **Standard, every iteration — not a courtesy.** The loop does not advance until the owner has
-reviewed.
+reviewed. **Before it, the lead plays every changed surface itself** (`ROLES.md`, *The lead*), so the
+owner is not the first to see a defect no test can.
 
 Post a packet they can **use**, written for someone far from the engineering (`ROLES.md`, *Talking
 to the owner*): where we are and whether it worked, in plain language (not PR numbers — what can they

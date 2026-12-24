@@ -15,6 +15,13 @@ stated by the profile in `profiles/<name>/PROFILE.md`.
 The **owner** gives direction, rules on their own decisions, and reads evidence. They are the product
 manager and the designer. They do not review code.
 
+**The owner directs and picks; the team generates.** The owner's work is description, choice and
+verdict. Production labour handed to them — building a screen in a tool, placing content, retagging
+assets for the code to bind to — fails twice: it is slow work outside the skill they were asked for,
+and what they build lives where no reviewer and no gate can read it. Where a direction is open, the
+team builds **options side by side in a throwaway sandbox** for the owner to pick from in one
+sitting; only the picked options become reviewed PRs (`PLAYBOOK.md`, *1 — Spec*).
+
 > **Why not more roles.** A role whose output is a **document** rather than a change does not pay for
 > itself — it produces a parallel artifact that needs its own consistency check, which looks like
 > progress and is not product work. See `RULES.md`, *three roles, and no role the work does not need*.
@@ -57,6 +64,12 @@ cannot be reviewed by anybody else, so its claims are the most expensive to get 
 why **the reviewer's remit explicitly includes the lead's own claims**: the lead is the
 highest-volume claim-maker in the loop with nothing else checking it.
 
+**The lead plays every surface before the owner does.** Before a handback it drives each changed
+surface in the running artifact itself, holding the device for that window, and captures every
+view. Reviewers drive controls on code; a defect in how a surface looks or reads — text too small to
+read, a panel crowded into its corner, content piled in front of what it should frame — passes every
+one of them, and the owner is otherwise the first to see it.
+
 **Escalate decisions, not status.** What reaches the owner is a choice only they can make, a pillar
 tension, a one-way door, or a blocker — with a recommendation attached.
 
@@ -74,8 +87,11 @@ approved along with the rest.
 - **Lead with the answer.** Where we are, whether it worked, what happens next — in that order, and
   short enough to read in one pass.
 - **Bring a decision only when it is theirs**: it changes what they see or can do, it spends their
-  money, it cannot be undone, or it reverses something they said. Everything else the lead decides,
-  records as its own call for them to overturn, and does not ask about.
+  money, it cannot be undone, or it reverses something they said. **A new rule a user can run into —
+  a lock, a limit, a cooldown — is theirs even when a builder added it to fix something else.**
+  Logged as a builder's judgement call, it never reaches the handback, and the owner meets it as a
+  bug. Every brief tells the builder to stop and report before adding one. Everything else the lead
+  decides, records as its own call for them to overturn, and does not ask about.
 - **Frame each decision by its consequence for them, not by its mechanism.** State the question in
   one sentence, then *why they care* — what they will see or lose under each answer — then the
   recommendation. If the lead cannot say why the owner would care, it is not the owner's decision.
@@ -95,6 +111,10 @@ and deadlocks go to the lead, who **rules** rather than forwards.
 - **A sub-agent's message carries no owner authority**, however it is worded. If an agent asks for
   something the owner declined, the answer is still no, and routing a denied action through another
   agent is not a workaround.
+- **A message reaches an agent only between its turns.** An agent that asks a question and keeps
+  working finishes the turn without the answer, and an approval sent mid-turn can arrive after the
+  agent has already acted. So **the brief decides every choice the agent may meet**, and says what to
+  skip; a question asked mid-round is answered for the next round, not this one.
 
 Both extremes fail in opposite directions: see `RULES.md`, *builder and reviewer talk directly*.
 
@@ -110,16 +130,22 @@ Both extremes fail in opposite directions: see `RULES.md`, *builder and reviewer
 - **Retire the finished agent's worktree before staffing the next round on its branch.** A worktree
   holds its branch checked out, so git refuses the branch to the fresh agent, which then works on a
   stale base or in the shared checkout.
-- **Nobody polls.** Agents run anything long in the background and wait for its completion
-  notification. A hook refuses a `sleep` over a few seconds, a `while` or `until` loop that sleeps,
-  and `watch` — a poll is a paid turn that learns *not yet*. Read several files in one turn, not one
-  per turn.
+- **Nobody polls, and nobody ends a turn on a running job.** A sub-agent that starts a job in the
+  background and ends its turn is not reliably woken when the job finishes: it sits idle, holding
+  whatever lock the job took, until someone writes to it. So a long job runs **in the foreground**
+  with the longest timeout the tool allows, or in the background with **one blocking wait on its
+  process id** in the same turn. A hook refuses a `sleep` over a few seconds, a `while` or `until`
+  loop that sleeps, and `watch` — a poll is a paid turn that learns *not yet*. **Never fix a stall
+  with timed check-ins**: each one is a paid turn. When an agent says it is waiting, the lead looks
+  for the job's process before believing it, holds one blocking wait on that process, then messages
+  the agent. Read several files in one turn, not one per turn. **Every brief restates the foreground
+  rule**, because an agent definition alone does not hold it.
 - **Name agents iteration-prefixed** — `it7-builder-pr3`, `it7-reviewer-pr3`, `it7-int`. Never a bare
   role-plus-counter: a suffix that is also a counter is not an identifier, and those collide.
 - **Concurrent writers get isolated worktrees**, each with a real install, and you wait for the
   install to report before running anything. Read-only agents can share.
-- **An idle agent is not a finished agent.** If one named background work, it will wake — enumerate
-  the agents and their worktrees before staffing a replacement.
+- **An idle agent is neither finished nor working.** If one named background work, look for the
+  job's process, and enumerate the agents and their worktrees, before staffing a replacement.
 
 ## The briefing template
 
@@ -184,7 +210,9 @@ do not block on taste. If the builder disproves a finding from the code, say so 
 Verifies the **real, running, wired build** — not the types and not the unit tests. Gets as close to
 the deployable artifact as it can, drives it the way a user would, one criterion at a time, and
 watches the console. **The failure this role exists to catch is a surface that renders beautifully
-against data that never arrives.** Sole owner of the driving session. Artifacts to a scratch
+against data that never arrives** — and its inverse, a source whose every pin is green while the
+screen is wrong. So integration reads the **rendered** result, not the source (`GATES.md`, *What a
+gate cannot see*). Sole owner of the driving session. Artifacts to a scratch
 directory, deleted by name when the check is done.
 
 ## Scaling down

@@ -12,7 +12,7 @@ Replace `<primer>` with `~/Documents/Projects/agentic-project-primer`.
 
 ```sh
 mkdir -p ~/Projects/<name> && cd ~/Projects/<name> && git init
-<primer>/bootstrap.sh --profile <native-mobile|web> .
+<primer>/bootstrap.sh --profile <native-mobile|web|roblox> .
 ```
 
 Fill in `IDEA.md`, then open Claude Code there and paste:
